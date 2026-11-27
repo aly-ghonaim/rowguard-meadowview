@@ -1,0 +1,91 @@
+@startuml er-model-sensitivity
+' RowGuard Phase 1 §3: ER model with a sensitivity level on every attribute.
+' GENERATED from er-model.dbml (the single source of names). Do not edit by hand.
+!pragma layout smetana
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+hide circle
+
+entity patient <<Confidential>> {
+  * patient_id : uuid {PK}  [Internal]
+  --
+  * nhs_number : text {UQ}  [Confidential]
+  * full_name : text  [Confidential]
+  * date_of_birth : date  [Confidential]
+    phone : text  [Confidential]
+}
+
+entity clinic <<Internal>> {
+  * clinic_id : uuid {PK}  [Internal]
+  --
+  * name : text {UQ}  [Public]
+  * room : text  [Internal]
+  * opening_hours : text  [Public]
+}
+
+entity appointment <<Confidential>> {
+  * appointment_id : uuid {PK}  [Internal]
+  --
+  * patient_id : uuid {FK}  [Confidential]
+  * doctor_id : uuid {FK}  [Internal]
+  * clinic_id : uuid {FK}  [Confidential]
+  * starts_at : timestamptz  [Confidential]
+  * status : text  [Internal]
+}
+
+entity vital_signs <<Restricted>> {
+  * vital_signs_id : uuid {PK}  [Internal]
+  --
+  * appointment_id : uuid {FK}  [Internal]
+  * recorded_by : uuid {FK}  [Internal]
+  * recorded_at : timestamptz  [Internal]
+    systolic_bp : int  **[Restricted]**
+    diastolic_bp : int  **[Restricted]**
+    heart_rate : int  **[Restricted]**
+    temperature_c : numeric(3,1)  **[Restricted]**
+    weight_kg : numeric(5,1)  **[Restricted]**
+}
+
+entity staff <<Internal>> {
+  * staff_id : uuid {PK}  [Internal]
+  --
+    user_id : uuid {UQ}  [Internal]
+  * full_name : text  [Internal]
+  * role : text  [Internal]
+  * is_active : boolean  [Internal]
+}
+
+entity diagnosis <<Restricted>> {
+  * diagnosis_id : uuid {PK}  [Internal]
+  --
+  * appointment_id : uuid {FK}  [Internal]
+  * recorded_by : uuid {FK}  [Internal]
+  * recorded_at : timestamptz  [Internal]
+  * description : text  **[Restricted]**
+    notes : text  **[Restricted]**
+}
+
+patient ||--o{ appointment : "attends"
+clinic ||--o{ appointment : "held at"
+appointment ||--o{ vital_signs : "has"
+appointment ||--o{ diagnosis : "has"
+appointment }o--|| staff : "sees (doctor)"
+vital_signs }o-right-|| staff : "records (nurse)"
+staff ||-right-o{ diagnosis : "writes (doctor)"
+
+note bottom of appointment
+  (doctor_id, starts_at) is unique except
+  cancelled bookings (partial unique index).
+  appointment holds no clinical data.
+end note
+
+legend right
+  **Sensitivity** (in [ ] after each attribute; table label = its highest level)
+  Public: anyone · Internal: any signed-in staff
+  Confidential: only staff who need it for their job
+  **Restricted**: health data, treating clinician only
+  * = NOT NULL · {PK} primary key · {FK} foreign key · {UQ} unique
+  Every FK is ON DELETE RESTRICT
+endlegend
+@enduml
