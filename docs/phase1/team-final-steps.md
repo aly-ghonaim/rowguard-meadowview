@@ -2,6 +2,8 @@
 
 Phase 1 is due **tonight at 23:59**. We upload at **20:00**, so we have time to fix anything that goes wrong. Almost everything is written; what's left is small fixes and putting it all together. Please do your part by the time shown and reply "done" in the group.
 
+Every file named below is in our private GitHub repo, `rowguard-meadowview`, in each person's folder.
+
 ## Timeline
 
 | Time | What |
@@ -21,11 +23,9 @@ Your final file, `RowGuard_Phase1_Badrawy_final.docx`, has every fix in: SR1 wit
 
 Optional, if you have 2 minutes: add a nurse check to FR2's test: "Log in as a nurse. Do you see every appointment today?"
 
-## Eissa (§2 diagrams and wireframes), by 18:45
+## Eissa (§2 diagrams and wireframes): ✅ done
 
-Your diagrams and wireframes are done, and they match the database exactly. One thing is left:
-
-1. In your AI-use note, replace "[write what you changed here]" with what you actually changed. Send the note and `e.zip` to **Marwan** if you haven't already.
+Your final files, `e1.zip` and `Eissa_Section2_Tables_and_Notes1.docx`, have everything: screen 3 now shows nurses all of today's appointments (FR2), and your AI-use note is complete. Thank you. Nothing is left for you tonight.
 
 ## Marwan (§4 and the report), PDF to Aly by 19:15
 
@@ -44,7 +44,7 @@ Update the report to match:
 4. Under "What the schema cannot enforce yet", **delete the "Cancelled slots" paragraph**, because the database enforces it now.
 5. **Re-paste the SQL listing** from the updated file.
 6. **Figure 3.1:** replace it with the new ER picture Aly sends you.
-7. **Paste in:** Badrawy's §1 and §2 from `RowGuard_Phase1_Badrawy_final.docx` (**not** the v3 file), Eissa's use-case diagram, class diagram, wireframes and tables, and Aly's exposure note. Then delete every "PASTE HERE" box.
+7. **Paste in:** Badrawy's §1 and §2 from `RowGuard_Phase1_Badrawy_final.docx` (**not** the v3 file); Eissa's use-case diagram, class diagram, wireframes and tables from `e1.zip` and `Eissa_Section2_Tables_and_Notes1.docx` (**not** the old `e.zip`, which has an outdated screen 3); and Aly's exposure note. Then delete every "PASTE HERE" box.
 8. **Cover page:**
    - fill in everyone's full name and student ID;
    - change the §4 row to "Marwan; corrections by Aly";
