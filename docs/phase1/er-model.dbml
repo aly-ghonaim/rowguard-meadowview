@@ -1,0 +1,86 @@
+// RowGuard: Outpatient Appointments ER model (DRAFT, Phase 1 §3)
+// Paste into dbdiagram.io. Every column carries a sensitivity level in its note.
+// Levels: Public, Internal, Confidential, Restricted (health data is always Restricted).
+
+Table clinic {
+  clinic_id uuid [pk, default: `gen_random_uuid()`, note: 'Internal']
+  name text [not null, unique, note: 'Public']
+  room text [not null, note: 'Internal']
+  opening_hours text [not null, note: 'Public']
+}
+
+Table staff {
+  staff_id uuid [pk, default: `gen_random_uuid()`, note: 'Internal']
+  user_id uuid [unique, note: 'Internal. Links to the Supabase Auth login (auth.users.id)']
+  full_name text [not null, note: 'Internal']
+  role text [not null, note: 'Internal. One of: receptionist, doctor, nurse, manager, admin']
+  is_active boolean [not null, default: true, note: 'Internal. false = left or suspended; RLS shows them no data']
+}
+
+Table patient {
+  patient_id uuid [pk, default: `gen_random_uuid()`, note: 'Internal']
+  nhs_number text [not null, unique, note: 'Confidential. Fake 10-digit number only']
+  full_name text [not null, note: 'Confidential']
+  date_of_birth date [not null, note: 'Confidential']
+  phone text [note: 'Confidential']
+}
+
+Table appointment {
+  appointment_id uuid [pk, default: `gen_random_uuid()`, note: 'Internal']
+  patient_id uuid [not null, note: 'Confidential. Who is attending']
+  doctor_id uuid [not null, note: 'Internal. Must be a staff row with role doctor']
+  clinic_id uuid [not null, note: 'Confidential. Which clinic a patient attends can reveal their condition']
+  starts_at timestamptz [not null, note: 'Confidential']
+  status text [not null, default: 'booked', note: 'Internal. booked / attended / cancelled / no_show']
+
+  indexes {
+    // DBML can't draw a partial index; the DDL makes it UNIQUE ... WHERE status <> 'cancelled'
+    (doctor_id, starts_at) [name: 'one_patient_per_doctor_slot', note: 'Unique except cancelled bookings, so a cancelled slot can be rebooked']
+  }
+}
+
+Table vital_signs {
+  vital_signs_id uuid [pk, default: `gen_random_uuid()`, note: 'Internal']
+  appointment_id uuid [not null, note: 'Internal']
+  recorded_by uuid [not null, note: 'Internal. The nurse who took the readings']
+  recorded_at timestamptz [not null, default: `now()`, note: 'Internal']
+  systolic_bp int [note: 'Restricted']
+  diastolic_bp int [note: 'Restricted']
+  heart_rate int [note: 'Restricted']
+  temperature_c numeric(3,1) [note: 'Restricted']
+  weight_kg numeric(5,1) [note: 'Restricted']
+}
+
+Table diagnosis {
+  diagnosis_id uuid [pk, default: `gen_random_uuid()`, note: 'Internal']
+  appointment_id uuid [not null, note: 'Internal']
+  recorded_by uuid [not null, note: 'Internal. The doctor who made the diagnosis']
+  recorded_at timestamptz [not null, default: `now()`, note: 'Internal']
+  description text [not null, note: 'Restricted']
+  notes text [note: 'Restricted']
+}
+
+// Groups box the tables by their highest sensitivity level (no colours: paid feature).
+TableGroup internal_reference {
+  clinic
+  staff
+}
+
+TableGroup confidential_booking {
+  patient
+  appointment
+}
+
+TableGroup restricted_clinical {
+  vital_signs
+  diagnosis
+}
+
+// Every FK is delete: restrict, so clinical history cannot vanish by deleting a parent row.
+Ref: appointment.patient_id > patient.patient_id [delete: restrict]
+Ref: appointment.doctor_id > staff.staff_id [delete: restrict]
+Ref: appointment.clinic_id > clinic.clinic_id [delete: restrict]
+Ref: vital_signs.appointment_id > appointment.appointment_id [delete: restrict]
+Ref: vital_signs.recorded_by > staff.staff_id [delete: restrict]
+Ref: diagnosis.appointment_id > appointment.appointment_id [delete: restrict]
+Ref: diagnosis.recorded_by > staff.staff_id [delete: restrict]

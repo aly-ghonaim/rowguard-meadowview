@@ -1,0 +1,3 @@
+Table name mismatch. Eissa's brief calls the vitals table vital_signs and gives staff an is_active column. Aly's ER model calls it observation and has no is_active. I followed Aly's ER model, since the guide says it is the source of every name. If his final ER changes, tell me and I'll update the SQL, algebra and report.
+Department and screen names. I assumed the department is Outpatient Appointments, as in the draft ER. The algebra screen names follow Eissa's brief, so rename them if his final wireframes differ.
+Sensitivity marks. Aly's ER image doesn't show the sensitivity notes, which §3 requires on every attribute. I added a table built from his notes as Table 3.1. He should keep it, or make the final image show them.

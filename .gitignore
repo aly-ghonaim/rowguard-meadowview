@@ -1,0 +1,22 @@
+# Private to Aly: personal notes about the team and backup work
+CLAUDE.md
+.claude/
+docs/phase1/backup/
+docs/phase1/emergency/
+docs/ai-use-log.md
+
+# University course documents (everyone already has them on Moodle)
+CN5000 - Database Systems_Plan_Assessment.docx
+CN5009 - Mental Wealth_ Professional Life 2 Assessment Plan (2) (2).docx
+ai-code.pdf
+
+# Secrets (project rule: keys never go in GitHub)
+.env
+.env.*
+*.key
+
+# Tooling and OS junk
+node_modules/
+~$*
+.DS_Store
+Thumbs.db
