@@ -1,3 +1,5 @@
+> **Out of date (written Fri 27 Nov, before the deadline moved).** Use `team-schedule.pdf` instead.
+
 # RowGuard Phase 1: final steps (Fri 27 Nov)
 
 Phase 1 is due **tonight at 23:59**. We upload at **20:00**, so we have time to fix anything that goes wrong. Almost everything is written; what's left is small fixes and putting it all together. Please do your part by the time shown and reply "done" in the group.
@@ -56,7 +58,7 @@ Update the report to match:
 
 - Send Marwan your **full name and student ID** for the cover page.
 - Send Marwan your **AI-use note**: what you used AI for and what you changed, or "No AI used".
-- Make sure you can **explain every part of your own section**. In the Week 12 defence you'll be asked about it, and marks depend on it.
+- Make sure you can **explain every part of your own section**. In the January defence you'll be asked about it, and marks depend on it.
 
 ## Aly, now
 
