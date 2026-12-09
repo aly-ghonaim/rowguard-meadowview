@@ -42,19 +42,17 @@ class _HomeScreenState extends State<HomeScreen> {
     ],
     'doctor' => [
       (
-        'My appointments today',
+        'My patients today: tap one to diagnose',
         Icons.today,
         () => const TodayAppointmentsScreen(role: 'doctor'),
       ),
-      ('Write diagnosis', Icons.edit_note, null),
     ],
     'nurse' => [
       (
-        "Today's appointments",
-        Icons.today,
+        "Today's patients: tap one for vital signs",
+        Icons.monitor_heart_outlined,
         () => const TodayAppointmentsScreen(role: 'nurse'),
       ),
-      ('Record vital signs', Icons.monitor_heart_outlined, null),
     ],
     'manager' => [('Clinic statistics', Icons.bar_chart, null)],
     'admin' => [('Add staff', Icons.person_add_alt, null)],

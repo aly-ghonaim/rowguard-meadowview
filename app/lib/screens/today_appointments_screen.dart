@@ -4,6 +4,8 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:rowguard/appointments.dart';
 import 'package:rowguard/clinic_colors.dart';
 import 'package:rowguard/hospital_time.dart';
+import 'package:rowguard/screens/diagnosis_screen.dart';
+import 'package:rowguard/screens/vital_signs_screen.dart';
 
 /// Screen 3 (FR2): today's appointments.
 /// - doctor: only their own (the database filters, not the app)
@@ -22,7 +24,17 @@ class TodayAppointmentsScreen extends StatefulWidget {
 class _TodayAppointmentsScreenState extends State<TodayAppointmentsScreen> {
   late Future<List<Appointment>> _appointments = fetchTodayAppointments();
 
-  bool get _canChangeStatus => widget.role == 'receptionist';
+  // Tapping a patient opens what that role does next. Reception never gets
+  // a path to clinical screens; the database would refuse them anyway.
+  Future<void> _open(Appointment a) async {
+    final screen = switch (widget.role) {
+      'nurse' => VitalSignsScreen(a),
+      'doctor' => DiagnosisScreen(a),
+      _ => null,
+    };
+    if (screen == null) return _changeStatus(a);
+    await Navigator.push(context, MaterialPageRoute(builder: (_) => screen));
+  }
 
   Future<void> _reload() async {
     final next = fetchTodayAppointments();
@@ -148,7 +160,7 @@ class _TodayAppointmentsScreenState extends State<TodayAppointmentsScreen> {
                             ? null
                             : Text(a.doctorName),
                         trailing: _StatusChip(a.status),
-                        onTap: _canChangeStatus ? () => _changeStatus(a) : null,
+                        onTap: () => _open(a),
                       ),
                     ),
                 ],

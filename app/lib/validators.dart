@@ -36,6 +36,48 @@ String? validatePhone(String? value) {
       : 'Phone: digits and spaces only, 7 to 20.';
 }
 
+// Vital signs: the same ranges as the vital_signs CHECKs in 0001.
+// Every reading is optional; empty means "not taken".
+
+/// One reading: empty is fine, otherwise a number between [min] and [max].
+/// [whole] for int columns (blood pressure, heart rate).
+String? validateReading(String? value, num min, num max, {bool whole = false}) {
+  final text = value?.trim() ?? '';
+  if (text.isEmpty) return null;
+  final n = num.tryParse(text);
+  if (n == null) return 'Numbers only.';
+  if (whole && n is! int) return 'Whole number only.';
+  if (n < min || n > max) return 'Must be $min to $max.';
+  return null;
+}
+
+/// The rules that involve more than one field (CHECKs bp_pair, bp_order,
+/// has_reading).
+String? validateVitalsTogether({
+  num? systolic,
+  num? diastolic,
+  num? heartRate,
+  num? temperature,
+  num? weight,
+}) {
+  if ([
+    systolic,
+    diastolic,
+    heartRate,
+    temperature,
+    weight,
+  ].every((r) => r == null)) {
+    return 'Enter at least one reading.';
+  }
+  if ((systolic == null) != (diastolic == null)) {
+    return 'Blood pressure needs both numbers.';
+  }
+  if (systolic != null && diastolic! >= systolic) {
+    return 'Diastolic (lower number) must be below systolic.';
+  }
+  return null;
+}
+
 /// One readable sentence for a failed sign-in. The raw error is never shown:
 /// it can leak details and means nothing to a receptionist.
 String loginErrorMessage(Object error) {
