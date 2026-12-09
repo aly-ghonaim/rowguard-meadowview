@@ -43,5 +43,17 @@ for (const [i, q] of queries.entries()) {
   ok(after.includes(wanted[i]) && !after.includes(`Seq Scan on ${table}`), `Q${i + 1} after: uses ${wanted[i]}`);
   if (!after.includes(wanted[i])) console.log(after);
 }
+
+// Every query in queries.sql runs and returns rows (Marwan's screenshots).
+const dml = R('queries.sql').split(/\n(?=-- Q\d)/).filter((q) => q.startsWith('-- Q'));
+ok(dml.length === 8, `${dml.length} queries in queries.sql`);
+for (const q of dml) {
+  const name = q.slice(3, q.indexOf('.'));
+  try {
+    const r = await db.query(q.slice(0, q.indexOf(';') + 1));
+    if (name === 'Q5') ok(r.rows.length === 0, 'Q5 as owner returns 0 rows (the view only answers the manager; rls.test checks the manager)');
+    else ok(r.rows.length > 0, `${name} runs and returns ${r.rows.length} rows`);
+  } catch (e) { ok(false, `${name}: ${e.message}`); }
+}
 console.log(fail ? `\n${fail} FAILED` : '\nALL OK');
 process.exit(fail ? 1 : 0);

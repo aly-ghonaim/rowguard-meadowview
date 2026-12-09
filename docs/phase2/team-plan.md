@@ -105,14 +105,14 @@ Still being built by Aly this week: the manager's Clinic statistics screen and t
 
 > Your name goes on the cover only once the TA confirms in writing that you're registered with us. Aly is chasing this. Until then you can still do this work; it just can't be credited to you.
 
-1. **Thu 10 Dec:** get the app running on your emulator. Aly will send you the settings file and test logins **privately**.
+1. **Thu 10 Dec:** install the app. Aly sends you a ready-made app file (`RowGuard.apk`) and the test logins **privately**. No Flutter needed. **Read `judy-guide.pdf` first: it walks you through every step.**
 2. **Run every test below.** For each one, write down what you expected, what happened, and Pass/Fail, and take a screenshot. A refused action counts as a **Pass** when the app or the database refuses it. The tutors call this "show me a refusal", and it is the evidence they look for.
 
    | ID | Sign in as | Do this | Expected |
    |---|---|---|---|
-   | TC01 | receptionist1 | Book an appointment: clinic → doctor → day → time | Booked; shows in Today's list |
-   | TC02 | receptionist1 | Open Book again, same doctor and day | The time you just booked is no longer offered |
-   | TC03 | receptionist1 | Look for vital signs or a diagnosis anywhere | No screen shows them |
+   | TC01 | reception1 | Book an appointment: clinic → doctor → day → time | Booked; shows in Today's list |
+   | TC02 | reception1 | Open Book again, same doctor and day | The time you just booked is no longer offered |
+   | TC03 | reception1 | Look for vital signs or a diagnosis anywhere | No screen shows them |
    | TC04 | nurse1 | Tap a patient, save readings 120/80, heart rate 72 | Saved; shows under "Already recorded" |
    | TC05 | nurse1 | Enter blood pressure 80/120 (lower number on top) | Refused with a message |
    | TC06 | doctor1 | Open the same patient | Sees the nurse's readings; can save a diagnosis |

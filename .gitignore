@@ -23,3 +23,6 @@ Thumbs.db
 
 # Template with variable names only (no values) is safe to commit
 !.env.example
+
+# Files to send to teammates privately (APK has the app config baked in)
+share/
