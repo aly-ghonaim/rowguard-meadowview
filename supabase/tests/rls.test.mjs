@@ -3,10 +3,11 @@
 // then signs in as each role and checks what the security rules allow.
 // Run: cd supabase/tests && npm install && npm test
 import { PGlite } from '@electric-sql/pglite';
+import { pg_trgm } from '@electric-sql/pglite/contrib/pg_trgm';
 import { readFileSync, readdirSync } from 'node:fs';
 
 const R = (f) => readFileSync(new URL('../' + f, import.meta.url), 'utf8');
-const db = new PGlite();
+const db = new PGlite({ extensions: { pg_trgm } });
 let fail = 0;
 const ok = (cond, msg) => { console.log((cond ? 'ok   ' : 'FAIL ') + msg); if (!cond) fail++; };
 const rows = async (sql) => (await db.query(sql)).rows;
@@ -14,6 +15,7 @@ const rows = async (sql) => (await db.query(sql)).rows;
 // ---- fake Supabase
 await db.exec(`
 create schema auth;
+create schema extensions;
 create table auth.users (id uuid primary key default gen_random_uuid(), email text, email_confirmed_at timestamptz);
 create function auth.uid() returns uuid language sql stable as $$ select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $$;
 create role anon; create role authenticated;
