@@ -3,12 +3,14 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'package:rowguard/auth_gate.dart';
 import 'package:rowguard/config.dart';
+import 'package:rowguard/hospital_time.dart';
 
 /// Lets the auth gate clear every screen off the stack when the user signs out.
 final navigatorKey = GlobalKey<NavigatorState>();
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  initHospitalTime();
 
   if (supabaseUrl.isEmpty || supabaseAnonKey.isEmpty) {
     runApp(

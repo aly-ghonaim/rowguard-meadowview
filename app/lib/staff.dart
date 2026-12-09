@@ -24,3 +24,17 @@ Future<StaffMember?> fetchCurrentStaff() async {
     role: row['role'] as String,
   );
 }
+
+/// Admin dashboard: active staff per role, plus 'inactive' for deactivated
+/// logins. RLS gives only the admin every staff row.
+Future<Map<String, int>> fetchStaffCounts() async {
+  final rows = await Supabase.instance.client
+      .from('staff')
+      .select('role, is_active');
+  final counts = <String, int>{};
+  for (final r in rows) {
+    final key = r['is_active'] == true ? r['role'] as String : 'inactive';
+    counts[key] = (counts[key] ?? 0) + 1;
+  }
+  return counts;
+}

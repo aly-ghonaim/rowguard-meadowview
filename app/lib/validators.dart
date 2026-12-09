@@ -18,6 +18,24 @@ String? validateEmail(String? value) {
 String? validatePassword(String? value) =>
     (value == null || value.isEmpty) ? 'Enter your password.' : null;
 
+// The same rules as the database CHECKs (patient table), so the user hears
+// about a mistake before the database refuses it.
+String? validateNhsNumber(String? value) =>
+    RegExp(r'^\d{10}$').hasMatch(value?.trim() ?? '')
+    ? null
+    : 'NHS number must be exactly 10 digits.';
+
+String? validateFullName(String? value) =>
+    (value?.trim() ?? '').isEmpty ? 'Enter the full name.' : null;
+
+String? validatePhone(String? value) {
+  final phone = value?.trim() ?? '';
+  if (phone.isEmpty) return null; // optional
+  return RegExp(r'^[+]?[0-9 ]{7,20}$').hasMatch(phone)
+      ? null
+      : 'Phone: digits and spaces only, 7 to 20.';
+}
+
 /// One readable sentence for a failed sign-in. The raw error is never shown:
 /// it can leak details and means nothing to a receptionist.
 String loginErrorMessage(Object error) {
