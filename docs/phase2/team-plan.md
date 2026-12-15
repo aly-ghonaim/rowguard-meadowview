@@ -30,7 +30,7 @@ Still being built by Aly this week: the manager's Clinic statistics screen and t
 | Eissa | The app: screen map and a screenshot of every screen | Marwan | Sat 12 Dec, 22:00 |
 | Badrawy | Roles and permission matrix; SQL injection defence | Marwan | Sat 12 Dec, 22:00 |
 | Marwan | Schema and constraints; Queries (joins, subqueries, views); puts the whole report together | Aly | Sun 13 Dec, 22:00 |
-| Judy | Test log (each role: what works and what is refused); proofread | Marwan (test log), Aly (proofread) | Sat 12 Dec, 22:00 / Mon 14 Dec, 18:00 |
+| Judy | Test log (each role: what works and what is refused); proofread | Marwan (test log), Aly (proofread) | Sun 13 Dec, 20:00 / Mon 14 Dec, 18:00 |
 
 **In January, the tutor can ask you about any section with your name on it.** If you can't explain it, you lose those marks. Write in your own words and ask Aly about anything you don't understand **before** you send it.
 
@@ -44,8 +44,8 @@ Still being built by Aly this week: the manager's Clinic statistics screen and t
 2. **Thu 10 Dec:** send the permission-matrix draft to Badrawy and the queries file to Marwan.
 3. **Fri 11 Dec:** finish the Clinic statistics (manager) and Add staff (admin) screens.
 4. **Sat 12 Dec, 22:00:** send Marwan two sections:
-   - **Normalisation:** the functional dependencies for each table, why each table is in 3NF/BCNF, and our real fix: free-text `opening_hours` broke 1NF, so it became the `clinic_session` table.
-   - **Indexes:** a table of each index, the app query it speeds up, and the before/after screenshots with times. Also list the columns we chose **not** to index, and why.
+    - **Normalisation:** the functional dependencies for each table, why each table is in 3NF/BCNF, and our real fix: free-text `opening_hours` broke 1NF, so it became the `clinic_session` table.
+    - **Indexes:** a table of each index, the app query it speeds up, and the before/after screenshots with times. Also list the columns we chose **not** to index, and why.
 5. **Mon 14 Dec:** check the full draft. Build the final `.sql` file and the zip.
 6. **Tue 15 Dec, 20:00:** upload all 3 files.
 
@@ -59,9 +59,9 @@ Still being built by Aly this week: the manager's Clinic statistics screen and t
    |---|---|---|---|---|---|
 
 4. **Write half a page: what changed from your Phase 1 wireframes, and why.** For example:
-   - booking now goes clinic → doctor → day → free time, so doctors with the same name can't be mixed up;
-   - Home is now a dashboard;
-   - each clinic has its own colour.
+    - booking now goes clinic → doctor → day → free time, so doctors with the same name can't be mixed up;
+    - Home is now a dashboard;
+    - each clinic has its own colour.
 5. **Update the class diagram:** add `clinic_session` and remove `opening_hours` from `clinic`.
 6. **Send to Marwan by Sat 12 Dec, 22:00.**
 
@@ -70,14 +70,14 @@ Still being built by Aly this week: the manager's Clinic statistics screen and t
 1. **Thu 10 Dec:** Aly sends you a draft matrix made straight from our security rules. **Check every cell yourself** against `supabase/migrations/0003_rls_policies.sql` and `0004_clinic_sessions.sql`. Ask Aly about any cell you don't understand, because you must be able to explain it.
 2. **Permission matrix:** the roles (receptionist, doctor, nurse, manager, admin, and "not signed in") × the tables × the actions (read, add, change, delete). Add conditions where they apply, e.g. "own patients only" or "today only". The role names must be **exactly** the ones in your Phase 1 role table.
 3. **Half a page on how a login becomes a role:**
-   - each login is linked to one staff row by email;
-   - the database looks up the role on every request;
-   - a deactivated staff member gets nothing;
-   - public sign-ups are off.
+    - each login is linked to one staff row by email;
+    - the database looks up the role on every request;
+    - a deactivated staff member gets nothing;
+    - public sign-ups are off.
 4. **SQL injection defence, about half a page:**
-   - the app never builds SQL from text the user types; it only uses Supabase client methods and database functions with parameters;
-   - our database functions contain no dynamic SQL;
-   - give 2 real examples from the app, such as patient search and booking.
+    - the app never builds SQL from text the user types; it only uses Supabase client methods and database functions with parameters;
+    - our database functions contain no dynamic SQL;
+    - give 2 real examples from the app, such as patient search and booking.
 5. **Send to Marwan by Sat 12 Dec, 22:00.**
 
 ### Marwan (documentation lead): sections "Schema and constraints" and "Queries", plus the report
@@ -86,18 +86,19 @@ Still being built by Aly this week: the manager's Clinic statistics screen and t
 2. **Schema and constraints:** a table of every CHECK, UNIQUE and FOREIGN KEY, and the rule it enforces. Also explain that our migration files rebuild the whole database from nothing, in order.
 3. **Queries:** Aly sends you `queries.sql` on Thu 10 Dec. Run each query in the Supabase SQL Editor, screenshot the result, and write 2 lines on what it does and which screen uses it. Cover joins, subqueries and views.
 4. **Assemble the report**, in this section order:
-   1. Introduction
-   2. Normalisation
-   3. Schema and constraints
-   4. Indexes
-   5. Queries
-   6. Roles and permission matrix
-   7. SQL injection defence
-   8. The app
-   9. Test log
-   10. AI-use appendix
+    1. Introduction
+    2. Normalisation
+    3. Schema and constraints
+    4. Indexes
+    5. Queries
+    6. Roles and permission matrix
+    7. SQL injection defence
+    8. The app
+    9. Test log
+    10. AI-use appendix
 
    Number and caption every figure.
+
 5. **AI-use appendix:** collect a note from everyone (what you used AI for, or "No AI used").
 6. **Send the full PDF to Aly by Sun 13 Dec, 22:00.**
 
@@ -123,17 +124,18 @@ Still being built by Aly this week: the manager's Clinic statistics screen and t
    | TC11 | admin1 | Look at the dashboard | Staff counts, no patient data |
 
 3. **Quick accessibility check:**
-   - set the phone's text size to the largest: does anything get cut off?
-   - turn on TalkBack: are the buttons read out?
-   - is every colour also shown as text, like the clinic name?
+    - set the phone's text size to the largest: does anything get cut off?
+    - turn on TalkBack: are the buttons read out?
+    - is every colour also shown as text, like the clinic name?
 
    Write down what you find.
+
 4. **Send the test log to Marwan by Sat 12 Dec, 22:00.**
 5. **Proofread the full report, Mon 14 Dec, by 18:00:**
-   - role and table names spelled the same everywhere;
-   - every screenshot has a caption;
-   - the cover page names who wrote each section;
-   - no passwords or keys visible in any screenshot.
+    - role and table names spelled the same everywhere;
+    - every screenshot has a caption;
+    - the cover page names who wrote each section;
+    - no passwords or keys visible in any screenshot.
 
    Send your list to Aly.
 
