@@ -1,4 +1,4 @@
-# START HERE: RowGuard, Phase 2 status (updated Tue 15 Dec 2026, 16:30)
+# START HERE: RowGuard, Phase 2 status (updated Tue 15 Dec 2026, 22:30)
 
 **Phase 2 is due Thu 17 Dec 2026, 23:59 (Cairo time), on Moodle.** Aly uploads it.
 This page lists what is left and who does it. **It replaces the dates in `docs/phase2/team-plan.pdf`.**
@@ -38,7 +38,7 @@ The status column is what GitHub shows. Sections are sent to Marwan in chat, so 
 | 3 | Aly | **Normalisation** section: functional dependencies per table, why each is 3NF/BCNF, the `opening_hours` → `clinic_session` fix | Not in repo | Wed 16, 22:00 |
 | 4 | Aly | **Indexes** section: each index, the query it speeds up, before/after screenshots, and what we chose *not* to index | Not in repo | Wed 16, 22:00 |
 | 5 | Eissa | **The app**: screen map table + a screenshot of every screen, signed in as each role; half a page on changes since Phase 1 wireframes; updated class diagram (`clinic_session` added) | Unknown | Wed 16, 22:00 |
-| 6 | Badrawy | **Roles and permission matrix** (check every cell of `docs/phase2/permission-matrix-draft.pdf` against `supabase/migrations/0003_*` and `0004_*`) + **SQL injection defence** (half a page, 2 real examples: patient search, booking) | Unknown | Wed 16, 22:00 |
+| 6 | Badrawy | **Roles and permission matrix** (check every cell of `docs/phase2/permission-matrix-draft.pdf` against `supabase/migrations/0003_*` and `0004_*`) + **SQL injection defence** (half a page, 2 real examples: patient search, booking) | **Done** (Tue 15), checked against the code: `badrawy/Phase2_Roles_Badrawy.docx` | Wed 16, 22:00 |
 | 7 | Marwan | **Schema and constraints** (every CHECK / UNIQUE / FK and the rule it enforces) + **Queries** (run each query in `supabase/queries.sql`, screenshot, 2 lines each) | Unknown | Wed 16, 22:00 |
 | 8 | Judy | **Test log** TC01–TC11 + accessibility check, filled in `Phase2_TestLog_Judy.docx` with screenshots. Guide: `docs/phase2/judy-guide.pdf` | Unknown | Wed 16, 22:00 |
 | 9 | Marwan | **Assemble the full report PDF** in this order: Introduction, Normalisation, Schema, Indexes, Queries, Roles/matrix, SQL injection, The app, Test log, AI-use appendix | Unknown | **Thu 17, 12:00** |
@@ -76,6 +76,7 @@ The status column is what GitHub shows. Sections are sent to Marwan in chat, so 
 | `supabase/seed.sql` | Fake test data |
 | `supabase/queries.sql` | The 8 queries the app uses (for Marwan's section) |
 | `supabase/explain_indexes.sql` | Index before/after evidence (for Aly's section) |
+| `supabase/sql_injection_demo.sql` | SQL injection evidence, Figure 2.1 (Badrawy's section; needs psql 16+, not the Supabase SQL Editor) |
 | `supabase/tests/` | Automatic security and index tests |
 | `app/` | The Flutter app |
 | `docs/phase2/` | Team plan, permission matrix draft, Judy's guide, setup |
