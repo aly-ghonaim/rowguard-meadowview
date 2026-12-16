@@ -22,42 +22,39 @@ class _HomeScreenState extends State<HomeScreen> {
   late Future<StaffMember?> _staff = fetchCurrentStaff();
   int _refreshes = 0; // bumps the dashboard so it reloads its numbers
 
-  // Each role's screens (from the Phase 1 wireframes). A null builder means
-  // the screen is not built yet. The menu is for usability only: the
-  // database still refuses anything a role is not allowed to do.
-  static List<(String, IconData, Widget Function()?)> _screensFor(
-    String role,
-  ) => switch (role) {
-    'receptionist' => [
-      (
-        "Today's appointments",
-        Icons.today,
-        () => const TodayAppointmentsScreen(role: 'receptionist'),
-      ),
-      (
-        'Book appointment',
-        Icons.event_available,
-        () => const BookAppointmentScreen(),
-      ),
-    ],
-    'doctor' => [
-      (
-        'My patients today: tap one to diagnose',
-        Icons.today,
-        () => const TodayAppointmentsScreen(role: 'doctor'),
-      ),
-    ],
-    'nurse' => [
-      (
-        "Today's patients: tap one for vital signs",
-        Icons.monitor_heart_outlined,
-        () => const TodayAppointmentsScreen(role: 'nurse'),
-      ),
-    ],
-    'manager' => [('Clinic statistics', Icons.bar_chart, null)],
-    'admin' => [('Add staff', Icons.person_add_alt, null)],
-    _ => const [],
-  };
+  // Each role's screens (from the Phase 1 wireframes). Manager and admin have
+  // only the dashboard. The menu is for usability only: the database still
+  // refuses anything a role is not allowed to do.
+  static List<(String, IconData, Widget Function())> _screensFor(String role) =>
+      switch (role) {
+        'receptionist' => [
+          (
+            "Today's appointments",
+            Icons.today,
+            () => const TodayAppointmentsScreen(role: 'receptionist'),
+          ),
+          (
+            'Book appointment',
+            Icons.event_available,
+            () => const BookAppointmentScreen(),
+          ),
+        ],
+        'doctor' => [
+          (
+            'My patients today: tap one to diagnose',
+            Icons.today,
+            () => const TodayAppointmentsScreen(role: 'doctor'),
+          ),
+        ],
+        'nurse' => [
+          (
+            "Today's patients: tap one for vital signs",
+            Icons.monitor_heart_outlined,
+            () => const TodayAppointmentsScreen(role: 'nurse'),
+          ),
+        ],
+        _ => const [],
+      };
 
   Future<void> _confirmSignOut() async {
     final yes = await showDialog<bool>(
@@ -135,23 +132,21 @@ class _HomeScreenState extends State<HomeScreen> {
                 _Header(staff),
                 const SizedBox(height: 16),
                 _Dashboard(staff.role, key: ValueKey(_refreshes)),
-                const SizedBox(height: 16),
-                Text(
-                  'Your screens',
-                  style: Theme.of(context).textTheme.titleMedium,
-                ),
-                const SizedBox(height: 8),
+                if (_screensFor(staff.role).isNotEmpty) ...[
+                  const SizedBox(height: 16),
+                  Text(
+                    'Your screens',
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
+                  const SizedBox(height: 8),
+                ],
                 for (final (name, icon, builder) in _screensFor(staff.role))
                   Card(
                     child: ListTile(
                       leading: Icon(icon),
                       title: Text(name),
-                      subtitle: builder == null
-                          ? const Text('Coming next')
-                          : null,
                       trailing: const Icon(Icons.chevron_right),
-                      enabled: builder != null,
-                      onTap: builder == null ? null : () => _open(builder),
+                      onTap: () => _open(builder),
                     ),
                   ),
               ],
@@ -327,7 +322,8 @@ class _StaffSummary extends StatelessWidget {
   ]);
 }
 
-/// Four number tiles in a 2 x 2 grid.
+/// Number tiles, two per row. Rows grow with the text, so labels wrap
+/// instead of being cut off at large font sizes (accessibility).
 class _StatRow extends StatelessWidget {
   const _StatRow(this.stats);
   final List<(String, int, IconData)> stats;
@@ -335,36 +331,48 @@ class _StatRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return GridView.count(
-      crossAxisCount: 2,
-      shrinkWrap: true,
-      physics: const NeverScrollableScrollPhysics(),
-      mainAxisSpacing: 8,
-      crossAxisSpacing: 8,
-      childAspectRatio: 2.2,
+    Widget tile((String, int, IconData) stat) {
+      final (label, value, icon) = stat;
+      return Card(
+        margin: EdgeInsets.zero,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+          child: Row(
+            children: [
+              Icon(icon, color: theme.colorScheme.primary),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text('$value', style: theme.textTheme.headlineSmall),
+                    Text(label, style: theme.textTheme.bodySmall),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      );
+    }
+
+    return Column(
       children: [
-        for (final (label, value, icon) in stats)
-          Card(
-            margin: EdgeInsets.zero,
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 14),
+        for (var i = 0; i < stats.length; i += 2)
+          Padding(
+            padding: EdgeInsets.only(top: i == 0 ? 0 : 8),
+            // Both tiles in a row take the taller one's height.
+            child: IntrinsicHeight(
               child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Icon(icon, color: theme.colorScheme.primary),
-                  const SizedBox(width: 12),
+                  Expanded(child: tile(stats[i])),
+                  const SizedBox(width: 8),
                   Expanded(
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text('$value', style: theme.textTheme.headlineSmall),
-                        Text(
-                          label,
-                          style: theme.textTheme.bodySmall,
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                      ],
-                    ),
+                    child: i + 1 < stats.length
+                        ? tile(stats[i + 1])
+                        : const SizedBox(),
                   ),
                 ],
               ),
