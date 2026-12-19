@@ -1,6 +1,6 @@
-# START HERE: RowGuard, Phase 2 status (updated Sat 19 Dec 2026, 14:12)
+# START HERE: RowGuard, Phase 2 status (updated Sat 19 Dec 2026, 14:16)
 
-**Phase 2 was due Fri 18 Dec 2026, 23:59 (Cairo time), on Moodle. That time has passed:** Aly is checking whether it was extended. Until he says otherwise, everything in section 3 is **as soon as possible**. Aly uploads.
+**Phase 2 is now due Fri 25 Dec 2026, 23:59 (Cairo time), on Moodle** (extended from Fri 18 Dec). Aly uploads. Internal target: everything to Aly by **Wed 23 Dec, 22:00**, so there are two days spare.
 This page lists what is left and who does it. **It replaces the dates in `docs/phase2/team-plan.pdf`.** Every change to it is recorded in the [change log](#7-change-log) at the bottom.
 
 > **If you are Claude or Claude Code reading this:** a RowGuard team member gave you this repo for help with *their* item below. Before you help, read these rules:
@@ -34,7 +34,7 @@ Marwan's full report draft is in (`marwan/CN5000_Phase2_RowGuard.docx`, 32 pages
 ### Aly
 | # | What | Status |
 |---|---|---|
-| A1 | Find out whether the Phase 2 deadline was extended, and tell the group | Open |
+| A1 | Find out whether the Phase 2 deadline was extended, and tell the group | **Done** (Sat 19): extended to Fri 25 Dec |
 | A2 | **§2 Normalisation:** rewrite it in your own words (it was built from Claude's draft) and confirm your credit on the cover | Open |
 | A3 | **§4 Indexes and §1.4:** confirm or rewrite the text. Either swap in your own Supabase screenshots or tell Marwan to delete the notes | Open |
 | A4 | **SR9 (automatic sign-out after 5 minutes):** it is not in the app. Tell Marwan: "future work" for Phase 2, or build it before the January demo | Open |
@@ -113,6 +113,13 @@ Marwan's full report draft is in (`marwan/CN5000_Phase2_RowGuard.docx`, 32 pages
 ## 7. Change log
 
 Newest first. Every update to this page adds an entry: what changed, from what to what, and why. Times are Cairo time.
+
+### Sat 19 Dec 2026, 14:16 (Aly + Claude)
+| What changed | From | To | Why |
+|---|---|---|---|
+| Phase 2 deadline | Fri 18 Dec, 23:59 (passed) | **Fri 25 Dec, 23:59** | Extended (Aly, Sat 19). 23:59 assumed, as before |
+| Internal target | none | Everything to Aly by Wed 23 Dec, 22:00 | Leaves two days for the final check and upload |
+| A1 (find out about the deadline) | Open | Done | Extension confirmed |
 
 ### Sat 19 Dec 2026, 14:12 (Aly + Claude)
 | What changed | From | To | Why |
