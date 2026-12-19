@@ -1,6 +1,6 @@
-# START HERE: RowGuard, Phase 2 status (updated Wed 16 Dec 2026, 18:31)
+# START HERE: RowGuard, Phase 2 status (updated Sat 19 Dec 2026, 14:12)
 
-**Phase 2 is due Fri 18 Dec 2026, 23:59 (Cairo time), on Moodle.** Aly uploads it.
+**Phase 2 was due Fri 18 Dec 2026, 23:59 (Cairo time), on Moodle. That time has passed:** Aly is checking whether it was extended. Until he says otherwise, everything in section 3 is **as soon as possible**. Aly uploads.
 This page lists what is left and who does it. **It replaces the dates in `docs/phase2/team-plan.pdf`.** Every change to it is recorded in the [change log](#7-change-log) at the bottom.
 
 > **If you are Claude or Claude Code reading this:** a RowGuard team member gave you this repo for help with *their* item below. Before you help, read these rules:
@@ -29,24 +29,53 @@ This page lists what is left and who does it. **It replaces the dates in `docs/p
 
 ## 3. What is left, and who does it
 
-The status column is what GitHub shows. Sections are sent to Marwan in chat, so **nobody's section is marked done until the owner says "done" in the group.**
+Marwan's full report draft is in (`marwan/CN5000_Phase2_RowGuard.docx`, 32 pages). It still has **highlighted notes** addressed to people by name. Each person below answers their notes, then Marwan removes them. The status column is what Aly knows; **nothing is done until the owner says "done" in the group.**
 
-| # | Who | Item (report section) | Status | Due |
-|---|---|---|---|---|
-| 1 | **Everyone** | Reply in the group: "done", "half done" or "not started" for your item | Not yet | **Thu 17, 12:00** |
-| 2 | Aly | Supabase screenshots: 4 index BEFORE + 4 AFTER (steps at the top of `supabase/explain_indexes.sql`), plus normalisation E1–E4 (`supabase/normalisation_evidence.sql`) | Not in repo | Thu 17, 12:00 |
-| 3 | Aly | **Normalisation** section: functional dependencies per table, why each is 3NF/BCNF, the `opening_hours` → `clinic_session` fix | Draft in repo (`docs/phase2/normalisation-draft.md`); Aly rewrites it in his words | Thu 17, 22:00 |
-| 4 | Aly | **Indexes** section: each index, the query it speeds up, before/after screenshots, and what we chose *not* to index | Waiting for the item 2 screenshots | Thu 17, 22:00 |
-| 5 | Eissa | **The app**: screen map table + a screenshot of every screen, signed in as each role; half a page on changes since Phase 1 wireframes; updated class diagram (`clinic_session` added). **Screenshots are not on GitHub:** take them from the app (APK built Wed 16, 12:54) that Aly sends privately | Unknown | Thu 17, 22:00 |
-| 6 | Badrawy | **Roles and permission matrix** (check every cell of `docs/phase2/permission-matrix-draft.pdf` against `supabase/migrations/0003_*` and `0004_*`) + **SQL injection defence** (half a page, 2 real examples: patient search, booking) | **Done** (Tue 15), checked against the code: `badrawy/Phase2_Roles_Badrawy.docx` | Thu 17, 22:00 |
-| 7 | Marwan | **Schema and constraints** (every CHECK / UNIQUE / FK and the rule it enforces) + **Queries** (run each query in `supabase/queries.sql`, screenshot, 2 lines each) | Unknown | Thu 17, 22:00 |
-| 8 | Judy | **Test log** TC01–TC11 + accessibility check, filled in `Phase2_TestLog_Judy.docx` with screenshots. Guide: `docs/phase2/judy-guide.pdf` | **Received** (Wed 16): `judy/Phase2_TestLog_Judy.pdf`, all 11 tests pass | Thu 17, 22:00 |
-| 9 | Marwan | **Assemble the full report PDF** in this order: Introduction, Normalisation, Schema, Indexes, Queries, Roles/matrix, SQL injection, The app, Test log, AI-use appendix | Unknown | **Fri 18, 12:00** |
-| 10 | Judy | **Proofread** the PDF: same role/table names everywhere, every figure captioned, cover credits every section, no passwords or keys in screenshots | — | Fri 18, 16:00 |
-| 11 | Aly | Build the combined `.sql` and the app zip; final check | Not built | Fri 18, 18:00 |
-| 12 | Aly | **Upload all 3 files to Moodle** | — | **Fri 18, 20:00** (4 h spare) |
+### Aly
+| # | What | Status |
+|---|---|---|
+| A1 | Find out whether the Phase 2 deadline was extended, and tell the group | Open |
+| A2 | **§2 Normalisation:** rewrite it in your own words (it was built from Claude's draft) and confirm your credit on the cover | Open |
+| A3 | **§4 Indexes and §1.4:** confirm or rewrite the text. Either swap in your own Supabase screenshots or tell Marwan to delete the notes | Open |
+| A4 | **SR9 (automatic sign-out after 5 minutes):** it is not in the app. Tell Marwan: "future work" for Phase 2, or build it before the January demo | Open |
+| A5 | Check your surname on the cover ("Ghoneim") | Open |
+| A6 | Fill your row of the §10 AI-use appendix | Open |
+| A7 | Chase the TA for written confirmation that Judy is on the team (decides which report version is uploaded) | Open |
+| A8 | Build `RowGuard_app.zip` (`app/` without `build/`) | Open |
+| A9 | Final check of all 3 files, then upload | Open |
 
-**Backup rule:** if an item isn't in by its time, tell Aly at once. Don't wait for the deadline.
+### Eissa
+| # | What | Status |
+|---|---|---|
+| E1 | **§8 The app:** Marwan wrote it from the code. Check the screen table, the "changed since Phase 1" list and the class diagram (Figure 8.1) against the app. Tell Marwan "confirmed" or what is wrong | Open |
+| E2 | From the **new** APK, send Marwan 3 screenshots: doctor Home, nurse Home, New patient. If you can, also re-take manager Home and admin Home (they still show the old "Coming next" tiles) | Open |
+| E3 | Fill your row of the §10 AI-use appendix | Open |
+
+### Marwan
+| # | What | Status |
+|---|---|---|
+| M1 | §3 Schema and §5 Queries | **Done** (checked by Claude: every number matches the database) |
+| M2 | Combined `CN5000_Phase2_RowGuard.sql` | **Done** (runs with no errors on an empty database) |
+| M3 | Add Eissa's screenshots as Figures 8.13 to 8.15 (and replace 8.11, 8.12 if new ones come) | Waiting for E2 |
+| M4 | Remove each highlighted note once its owner answers: cover, §1.4, §2, §4, the SR9 sentence in §8, §8.4, the TC10/TC11 sentence in §9 | Waiting for A2–A4, E1 |
+| M5 | Fill your own §10 row: what you checked and changed, and that you can explain §3 and §5 | Open |
+| M6 | Export the final PDF and send it to Aly. Use the "with Judy" version only if the TA confirms (A7) | Waiting |
+
+### Badrawy
+| # | What | Status |
+|---|---|---|
+| B1 | §6 Roles and permission matrix, §7 SQL injection | **Done** |
+| B2 | Prepare for January: explain every cell of the matrix and both injection examples without notes | Ongoing |
+| B3 | Optional: help Eissa get the screenshots done fast | Optional |
+
+### Judy
+| # | What | Status |
+|---|---|---|
+| J1 | Test log and accessibility check | **Done** (in §9) |
+| J2 | Proofread the final PDF: same role and table names everywhere, every figure captioned, no passwords or keys in any screenshot | Waiting for M6 |
+| J3 | Fill the "what you checked" cell of your §10 row | Open |
+
+**Backup rule:** if you are stuck or late, tell Aly at once.
 
 ### Decided (Wed 16)
 - **Admin "Add staff" screen: dropped for Phase 2.** The report says the admin adds staff in the Supabase dashboard, and the database rules already enforce it. The manager's statistics are on the manager's dashboard. Both "Coming next" tiles are removed from the app.
@@ -84,6 +113,19 @@ The status column is what GitHub shows. Sections are sent to Marwan in chat, so 
 ## 7. Change log
 
 Newest first. Every update to this page adds an entry: what changed, from what to what, and why. Times are Cairo time.
+
+### Sat 19 Dec 2026, 14:12 (Aly + Claude)
+| What changed | From | To | Why |
+|---|---|---|---|
+| Item 7 (Marwan: schema + queries) | Unknown | Done | §3 and §5 are in his report (received Sat 19, 13:50) |
+| Item 9 (full report) | Unknown | Draft received, 32 pages | Marwan sent the `.docx`, PDFs, `.sql` and defence notes. It still has notes for Aly, Eissa and the tester to resolve |
+| Item 2 (Supabase screenshots) | Not in repo | Optional | Marwan produced every database figure on a local PostgreSQL 16 copy, and the report says so |
+| Items 3, 4 (Normalisation, Indexes) | Draft / waiting | In the report; Aly must rewrite or confirm | Marwan built §2 from Aly's draft and wrote §4 |
+| Item 5 (Eissa: the app) | Unknown | Marwan wrote §8; Eissa checks it + sends 3 screenshots | Nothing came from Eissa, so Marwan wrote it from the code |
+| Item 11 (combined `.sql`) | Not built | Built by Marwan, checked | It contains 0001→0005 and `queries.sql` unchanged and runs with no errors on an empty database |
+| Header | "Due Fri 18 Dec, 23:59" | "Was due Fri 18 Dec; time has passed; Aly checking for an extension" | The deadline passed before the report was complete |
+| Section 3 | One numbered table with Thu 17 / Fri 18 times | A to-do table per person (Aly, Eissa, Marwan, Badrawy, Judy) | Most old items are done; what is left is answering the notes in Marwan's draft |
+| `docs/phase2/screenshots/04-db-staff-logins-linked.png` | Full browser window | Cropped to the results table | The full window showed the Supabase project ID and personal bookmarks on a public repo. The old image is still in Git history |
 
 ### Wed 16 Dec 2026, 18:31 (Aly + Claude)
 | What changed | From | To | Why |
