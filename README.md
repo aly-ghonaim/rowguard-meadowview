@@ -1,4 +1,4 @@
-# START HERE: RowGuard, Phase 2 status (updated Sat 19 Dec 2026, 14:16)
+# START HERE: RowGuard, Phase 2 status (updated Sat 19 Dec 2026, 14:20)
 
 **Phase 2 is now due Fri 25 Dec 2026, 23:59 (Cairo time), on Moodle** (extended from Fri 18 Dec). Aly uploads. Internal target: everything to Aly by **Wed 23 Dec, 22:00**, so there are two days spare.
 This page lists what is left and who does it. **It replaces the dates in `docs/phase2/team-plan.pdf`.** Every change to it is recorded in the [change log](#7-change-log) at the bottom.
@@ -16,7 +16,7 @@ This page lists what is left and who does it. **It replaces the dates in `docs/p
 
 - **What:** a secure Android app (Flutter) on a Supabase (PostgreSQL) database for the **Outpatient Appointments** department of the fictional Meadowview Community Hospital.
 - **Modules:** CN5000 Database Systems (Dr Moataz) and CN5009 Mental Wealth (Dr Marwa).
-- **Team RowGuard:** Aly (lead, database), Eissa (Flutter), Badrawy (security), Marwan (documentation), and Judy (testing; her credit depends on the TA's written confirmation).
+- **Team RowGuard:** Aly (lead, database), Eissa (Flutter), Badrawy (security), Marwan (documentation), and Judy (testing and proofreading; officially on the team since Sat 19 Dec).
 - **The core security idea:** the database itself decides who sees what (Row-Level Security), not the app. A receptionist has no path to diagnoses; a doctor sees only their own patients; a deactivated login gets nothing.
 
 ## 2. What we hand in (3 files)
@@ -40,7 +40,7 @@ Marwan's full report draft is in (`marwan/CN5000_Phase2_RowGuard.docx`, 32 pages
 | A4 | **SR9 (automatic sign-out after 5 minutes):** it is not in the app. Tell Marwan: "future work" for Phase 2, or build it before the January demo | Open |
 | A5 | Check your surname on the cover ("Ghoneim") | Open |
 | A6 | Fill your row of the §10 AI-use appendix | Open |
-| A7 | Chase the TA for written confirmation that Judy is on the team (decides which report version is uploaded) | Open |
+| A7 | Chase the TA for written confirmation that Judy is on the team (decides which report version is uploaded) | **Done** (Sat 19): Judy is officially on the team |
 | A8 | Build `RowGuard_app.zip` (`app/` without `build/`) | Open |
 | A9 | Final check of all 3 files, then upload | Open |
 
@@ -59,7 +59,7 @@ Marwan's full report draft is in (`marwan/CN5000_Phase2_RowGuard.docx`, 32 pages
 | M3 | Add Eissa's screenshots as Figures 8.13 to 8.15 (and replace 8.11, 8.12 if new ones come) | Waiting for E2 |
 | M4 | Remove each highlighted note once its owner answers: cover, §1.4, §2, §4, the SR9 sentence in §8, §8.4, the TC10/TC11 sentence in §9 | Waiting for A2–A4, E1 |
 | M5 | Fill your own §10 row: what you checked and changed, and that you can explain §3 and §5 | Open |
-| M6 | Export the final PDF and send it to Aly. Use the "with Judy" version only if the TA confirms (A7) | Waiting |
+| M6 | Export the final PDF and send it to Aly. **Use the "with Judy" version** (`CN5000_Phase2_RowGuard_with_Judy.docx`): Judy is confirmed. Carry every other fix into that file | Waiting |
 
 ### Badrawy
 | # | What | Status |
@@ -113,6 +113,13 @@ Marwan's full report draft is in (`marwan/CN5000_Phase2_RowGuard.docx`, 32 pages
 ## 7. Change log
 
 Newest first. Every update to this page adds an entry: what changed, from what to what, and why. Times are Cairo time.
+
+### Sat 19 Dec 2026, 14:20 (Aly + Claude)
+| What changed | From | To | Why |
+|---|---|---|---|
+| Judy's place on the team | Credit depends on the TA's written confirmation | Officially on the team | Confirmed (Aly, Sat 19) |
+| A7 (chase the TA about Judy) | Open | Done | Confirmed |
+| M6 (which report file) | "with Judy" version only if confirmed | Use the "with Judy" version | It has Judy on the cover (name, ID, role) and in §9 and §10 |
 
 ### Sat 19 Dec 2026, 14:16 (Aly + Claude)
 | What changed | From | To | Why |
