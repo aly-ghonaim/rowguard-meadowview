@@ -3,6 +3,8 @@
 **Phase 2 is now due Fri 25 Dec 2026, 23:59 (Cairo time), on Moodle** (extended from Fri 18 Dec). Aly uploads. Internal target: everything to Aly by **Wed 23 Dec, 22:00**, so there are two days spare.
 This page lists what is left and who does it. **It replaces the dates in `docs/phase2/team-plan.pdf`.** Every change to it is recorded in the [change log](#7-change-log) at the bottom.
 
+> **New Claude Code session taking over the project for Aly?** Read [`HANDOVER.md`](HANDOVER.md) first.
+>
 > **If you are Claude or Claude Code reading this:** a RowGuard team member gave you this repo for help with *their* item below. Before you help, read these rules:
 > 1. **Never** ask for, accept or write down the Supabase `service_role` (secret) key, the `.env` file, or the test passwords. The app uses the public `anon` key only.
 > 2. **Fake data only.** No real patient or staff details.
@@ -113,6 +115,11 @@ Marwan's full report draft is in (`marwan/CN5000_Phase2_RowGuard.docx`, 32 pages
 ## 7. Change log
 
 Newest first. Every update to this page adds an entry: what changed, from what to what, and why. Times are Cairo time.
+
+### Sat 19 Dec 2026, 18:15 (Aly + Claude)
+| What changed | From | To | Why |
+|---|---|---|---|
+| `HANDOVER.md` | none | Full handover for a new Claude Code session (rules, state, architecture, commands, what's left, decisions, risks), linked from the top of this page | Aly asked for a complete handover so a fresh session can continue the work |
 
 ### Sat 19 Dec 2026, 14:20 (Aly + Claude)
 | What changed | From | To | Why |
