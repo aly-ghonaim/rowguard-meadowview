@@ -1,4 +1,4 @@
-# START HERE: RowGuard, Phase 2 status (updated Sat 19 Dec 2026, 14:20)
+# START HERE: RowGuard, Phase 2 status (updated Tue 22 Dec 2026, 13:24)
 
 **Phase 2 is now due Fri 25 Dec 2026, 23:59 (Cairo time), on Moodle** (extended from Fri 18 Dec). Aly uploads. Internal target: everything to Aly by **Wed 23 Dec, 22:00**, so there are two days spare.
 This page lists what is left and who does it. **It replaces the dates in `docs/phase2/team-plan.pdf`.** Every change to it is recorded in the [change log](#7-change-log) at the bottom.
@@ -37,20 +37,20 @@ Marwan's full report draft is in (`marwan/CN5000_Phase2_RowGuard.docx`, 32 pages
 | # | What | Status |
 |---|---|---|
 | A1 | Find out whether the Phase 2 deadline was extended, and tell the group | **Done** (Sat 19): extended to Fri 25 Dec |
-| A2 | **§2 Normalisation:** rewrite it in your own words (it was built from Claude's draft) and confirm your credit on the cover | Open |
-| A3 | **§4 Indexes and §1.4:** confirm or rewrite the text. Either swap in your own Supabase screenshots or tell Marwan to delete the notes | Open |
-| A4 | **SR9 (automatic sign-out after 5 minutes):** it is not in the app. Tell Marwan: "future work" for Phase 2, or build it before the January demo | Open |
-| A5 | Check your surname on the cover ("Ghoneim") | Open |
+| A2 | **§2 Normalisation:** rewrite it in your own words (it was built from Claude's draft) and confirm your credit on the cover | Open (every fact in §2 checked against the database on Tue 22: all correct; only the wording is left) |
+| A3 | **§4 Indexes and §1.4:** confirm or rewrite the text. Either swap in your own Supabase screenshots or tell Marwan to delete the notes | Open (every fact in §4 checked on Tue 22: all correct; keep the local PostgreSQL figures, as decided) |
+| A4 | **SR9 (automatic sign-out after 5 minutes):** it is not in the app. Tell Marwan: "future work" for Phase 2, or build it before the January demo | **Done** (Tue 22): built, 4 new tests, new APK. Tell Marwan SR9 is implemented. Still to do: try it once on the emulator |
+| A5 | Check your surname on the cover ("Ghoneim") | **Done** (Tue 22): it must be **Ghonaim**. Tell Marwan |
 | A6 | Fill your row of the §10 AI-use appendix | Open |
 | A7 | Chase the TA for written confirmation that Judy is on the team (decides which report version is uploaded) | **Done** (Sat 19): Judy is officially on the team |
-| A8 | Build `RowGuard_app.zip` (`app/` without `build/`) | Open |
+| A8 | Build `RowGuard_app.zip` (`app/` without `build/`) | **Done** (Tue 22): in `share/`, includes SR9, checked: no `.env`, no `build/`, no keys |
 | A9 | Final check of all 3 files, then upload | Open |
 
 ### Eissa
 | # | What | Status |
 |---|---|---|
 | E1 | **§8 The app:** Marwan wrote it from the code. Check the screen table, the "changed since Phase 1" list and the class diagram (Figure 8.1) against the app. Tell Marwan "confirmed" or what is wrong | Open |
-| E2 | From the **new** APK, send Marwan 3 screenshots: doctor Home, nurse Home, New patient. If you can, also re-take manager Home and admin Home (they still show the old "Coming next" tiles) | Open |
+| E2 | From the **new** APK (rebuilt Tue 22 with SR9; Aly sends it privately), send Marwan 3 screenshots: doctor Home, nurse Home, New patient. If you can, also re-take manager Home and admin Home (they still show the old "Coming next" tiles) | Open |
 | E3 | Fill your row of the §10 AI-use appendix | Open |
 
 ### Marwan
@@ -115,6 +115,15 @@ Marwan's full report draft is in (`marwan/CN5000_Phase2_RowGuard.docx`, 32 pages
 ## 7. Change log
 
 Newest first. Every update to this page adds an entry: what changed, from what to what, and why. Times are Cairo time.
+
+### Tue 22 Dec 2026, 13:24 (Aly + Claude)
+| What changed | From | To | Why |
+|---|---|---|---|
+| A4 (SR9) | Open | Done: built in the app (`app/lib/idle_sign_out.dart`), 40/40 app tests | Aly chose to build it, not list it as future work |
+| A5 (surname) | Open | Done: the cover must say **Ghonaim** (it says Ghoneim) | Aly confirmed the spelling |
+| A8 (app zip) | Open | Done, in `share/` | Built from Git-tracked files only, then checked for `.env`, `build/` and keys |
+| A2, A3 | Open | Still open; facts checked | Every key, index, trigger and number in §2 and §4 matches the migrations; only Aly's own wording is left |
+| E2 (screenshots) | From the APK of Wed 16 | From the new APK of Tue 22 | The app changed (SR9) |
 
 ### Sat 19 Dec 2026, 18:15 (Aly + Claude)
 | What changed | From | To | Why |
