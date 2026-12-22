@@ -1,4 +1,4 @@
-# START HERE: RowGuard, Phase 2 status (updated Tue 22 Dec 2026, 13:24)
+# START HERE: RowGuard, Phase 2 status (updated Tue 22 Dec 2026, 13:59)
 
 **Phase 2 is now due Fri 25 Dec 2026, 23:59 (Cairo time), on Moodle** (extended from Fri 18 Dec). Aly uploads. Internal target: everything to Aly by **Wed 23 Dec, 22:00**, so there are two days spare.
 This page lists what is left and who does it. **It replaces the dates in `docs/phase2/team-plan.pdf`.** Every change to it is recorded in the [change log](#7-change-log) at the bottom.
@@ -32,6 +32,20 @@ This page lists what is left and who does it. **It replaces the dates in `docs/p
 ## 3. What is left, and who does it
 
 Marwan's full report draft is in (`marwan/CN5000_Phase2_RowGuard.docx`, 32 pages). It still has **highlighted notes** addressed to people by name. Each person below answers their notes, then Marwan removes them. The status column is what Aly knows; **nothing is done until the owner says "done" in the group.**
+
+### Progress at a glance (Tue 22 Dec, 13:59)
+| Person | Done | Still to do |
+|---|---|---|
+| Aly | 5 of 9 | A2, A3 (rewrite §2 and §4 in own words), A6 (AI-use row), A9 (final check and upload) |
+| Eissa | 0 of 3 | E1 (check §8), E2 (3 screenshots from the new APK), E3 (AI-use row) |
+| Marwan | 2 of 6 | M3 (screenshots, waits for E2), M4 (remove notes), M5 (AI-use row), M6 (final PDF) |
+| Badrawy | 1 of 2 | B2 (viva prep for January) |
+| Judy | 1 of 3 | J2 (proofread, waits for M6), J3 (AI-use row) |
+| **Team** | **9 of 23 items (39%)** | By effort, Phase 2 is about **90%** done: the database, app and report draft are finished; what is left is checking, wording and packaging |
+
+**Whole project (80 marks):** Phase 1 (16) done · Phase 2 (20) about 90% · Phase 3 (20) not started · Final (24) about 5% (SR9 built). About **35 of 80, roughly 44%**. Percentages by effort are estimates, not measurements.
+
+**Waiting on Eissa:** M3, M4 and M6 cannot finish until E1 and E2 are in.
 
 ### Aly
 | # | What | Status |
@@ -115,6 +129,11 @@ Marwan's full report draft is in (`marwan/CN5000_Phase2_RowGuard.docx`, 32 pages
 ## 7. Change log
 
 Newest first. Every update to this page adds an entry: what changed, from what to what, and why. Times are Cairo time.
+
+### Tue 22 Dec 2026, 13:59 (Aly + Claude)
+| What changed | From | To | Why |
+|---|---|---|---|
+| Section 3 | Per-person tables only | Adds "Progress at a glance": done/left per person, team total (9 of 23, 39%), Phase 2 by effort (~90%), whole project (~35 of 80, 44%) | Aly asked for the workload and remaining tasks in one place |
 
 ### Tue 22 Dec 2026, 13:24 (Aly + Claude)
 | What changed | From | To | Why |
