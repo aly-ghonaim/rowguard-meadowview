@@ -1,4 +1,4 @@
-# START HERE: RowGuard, Phase 2 status (updated Tue 22 Dec 2026, 13:59)
+# START HERE: RowGuard, Phase 2 status (updated Tue 22 Dec 2026, 22:30)
 
 **Phase 2 is now due Fri 25 Dec 2026, 23:59 (Cairo time), on Moodle** (extended from Fri 18 Dec). Aly uploads. Internal target: everything to Aly by **Wed 23 Dec, 22:00**, so there are two days spare.
 This page lists what is left and who does it. **It replaces the dates in `docs/phase2/team-plan.pdf`.** Every change to it is recorded in the [change log](#7-change-log) at the bottom.
@@ -33,15 +33,15 @@ This page lists what is left and who does it. **It replaces the dates in `docs/p
 
 Marwan's full report draft is in (`marwan/CN5000_Phase2_RowGuard.docx`, 32 pages). It still has **highlighted notes** addressed to people by name. Each person below answers their notes, then Marwan removes them. The status column is what Aly knows; **nothing is done until the owner says "done" in the group.**
 
-### Progress at a glance (Tue 22 Dec, 13:59)
+### Progress at a glance (Tue 22 Dec, 22:30)
 | Person | Done | Still to do |
 |---|---|---|
 | Aly | 5 of 9 | A2, A3 (rewrite §2 and §4 in own words), A6 (AI-use row), A9 (final check and upload) |
-| Eissa | 0 of 3 | E1 (check §8), E2 (3 screenshots from the new APK), E3 (AI-use row) |
-| Marwan | 2 of 6 | M3 (screenshots, waits for E2), M4 (remove notes), M5 (AI-use row), M6 (final PDF) |
+| Eissa | 0 of 3 | E1 (confirm his §8 text on his branch is final), E2 (3 screenshots from the new APK), E3 (AI-use row) |
+| Marwan | 3 of 6 | M3 (screenshots, waits for E2), M4 (swap in Eissa's §8 text and diagram; §8.4 note), M6 (final PDF, after the last screenshots and AI rows) |
 | Badrawy | 1 of 2 | B2 (viva prep for January) |
 | Judy | 1 of 3 | J2 (proofread, waits for M6), J3 (AI-use row) |
-| **Team** | **9 of 23 items (39%)** | By effort, Phase 2 is about **90%** done: the database, app and report draft are finished; what is left is checking, wording and packaging |
+| **Team** | **10 of 23 items (43%)** | By effort, Phase 2 is about **90%** done: the database, app and report draft are finished; what is left is checking, wording and packaging |
 
 **Whole project (80 marks):** Phase 1 (16) done · Phase 2 (20) about 90% · Phase 3 (20) not started · Final (24) about 5% (SR9 built). About **35 of 80, roughly 44%**. Percentages by effort are estimates, not measurements.
 
@@ -63,7 +63,7 @@ Marwan's full report draft is in (`marwan/CN5000_Phase2_RowGuard.docx`, 32 pages
 ### Eissa
 | # | What | Status |
 |---|---|---|
-| E1 | **§8 The app:** Marwan wrote it from the code. Check the screen table, the "changed since Phase 1" list and the class diagram (Figure 8.1) against the app. Tell Marwan "confirmed" or what is wrong | Open |
+| E1 | **§8 The app:** ~~check Marwan's version~~ **Changed Tue 22: §8 uses Eissa's own text and class diagram** (branch `eissa/phase2-the-app`, facts checked against the code: correct). Tell Marwan when it is final | In progress: text ready, waiting for Eissa's "final" |
 | E2 | From the **new** APK (rebuilt Tue 22 with SR9; Aly sends it privately), send Marwan 3 screenshots: doctor Home, nurse Home, New patient. If you can, also re-take manager Home and admin Home (they still show the old "Coming next" tiles) | Open |
 | E3 | Fill your row of the §10 AI-use appendix | Open |
 
@@ -73,9 +73,9 @@ Marwan's full report draft is in (`marwan/CN5000_Phase2_RowGuard.docx`, 32 pages
 | M1 | §3 Schema and §5 Queries | **Done** (checked by Claude: every number matches the database) |
 | M2 | Combined `CN5000_Phase2_RowGuard.sql` | **Done** (runs with no errors on an empty database) |
 | M3 | Add Eissa's screenshots as Figures 8.13 to 8.15 (and replace 8.11, 8.12 if new ones come) | Waiting for E2 |
-| M4 | Remove each highlighted note once its owner answers: cover, §1.4, §2, §4, the SR9 sentence in §8, §8.4, the TC10/TC11 sentence in §9 | Waiting for A2–A4, E1 |
-| M5 | Fill your own §10 row: what you checked and changed, and that you can explain §3 and §5 | Open |
-| M6 | Export the final PDF and send it to Aly. **Use the "with Judy" version** (`CN5000_Phase2_RowGuard_with_Judy.docx`): Judy is confirmed. Carry every other fix into that file | Waiting |
+| M4 | **New (Tue 22): replace the §8 text and Figure 8.1 with Eissa's** (`eissa/phase2/Phase2_TheApp_Eissa.docx`, `Eissa_ClassDiagram_Phase2.png` on his branch). Keep your figures 8.2–8.12 and add the 3 new screenshots. Cover: §8 "Written by" = Eissa. This also fixes two errors in the old §8 (the FR8 sentence said the §6 policies apply in the Supabase dashboard, which skips RLS; §8.2 called the nurse's tap new). Then remove each highlighted note once its owner answers: cover, §1.4, §2, §4, the SR9 sentence in §8, §8.4, the TC10/TC11 sentence in §9 | Mostly done (v2, Tue 22): cover fixed (Ghonaim, 25 Dec), SR9 now "built". Left: §8.4 note (waits for E2). The §2/§4 notes were removed but the text is unchanged: A2/A3 still open |
+| M5 | Fill your own §10 row: what you checked and changed, and that you can explain §3 and §5 | **Done** (v2, Tue 22) |
+| M6 | Export the final PDF and send it to Aly. **Use the "with Judy" version** (`CN5000_Phase2_RowGuard_with_Judy.docx`): Judy is confirmed. Carry every other fix into that file | v2 PDF sent Tue 22, **not final**: §8.4 and the Aly, Eissa and Judy §10 rows are still placeholders. Also: his `.sql` copy is misnamed `...RowGuardp.sql` (same content); upload `CN5000_Phase2_RowGuard.sql` |
 
 ### Badrawy
 | # | What | Status |
@@ -92,6 +92,9 @@ Marwan's full report draft is in (`marwan/CN5000_Phase2_RowGuard.docx`, 32 pages
 | J3 | Fill the "what you checked" cell of your §10 row | Open |
 
 **Backup rule:** if you are stuck or late, tell Aly at once.
+
+### Decided (Tue 22)
+- **§8 The app uses Eissa's own text and class diagram**, with Marwan's existing figures plus the 3 new screenshots. Eissa is credited for §8. Why: he defends §8 in the January viva, and his text is in his own words and correct against the code.
 
 ### Decided (Wed 16)
 - **Admin "Add staff" screen: dropped for Phase 2.** The report says the admin adds staff in the Supabase dashboard, and the database rules already enforce it. The manager's statistics are on the manager's dashboard. Both "Coming next" tiles are removed from the app.
@@ -129,6 +132,22 @@ Marwan's full report draft is in (`marwan/CN5000_Phase2_RowGuard.docx`, 32 pages
 ## 7. Change log
 
 Newest first. Every update to this page adds an entry: what changed, from what to what, and why. Times are Cairo time.
+
+### Tue 22 Dec 2026, 22:30 (Aly + Claude)
+| What changed | From | To | Why |
+|---|---|---|---|
+| §8 The app | Marwan's text, Eissa to confirm | Eissa's own text and class diagram; Marwan's figures kept; credit Eissa | Aly's decision: Eissa defends §8 in the viva; his version is correct against the code and fixes two errors in the old §8 |
+| E1 | Check Marwan's §8 | Confirm his own §8 is final | Follows the decision |
+| M4 | Remove notes | Also swap in Eissa's §8 and Figure 8.1, update the cover credit | Follows the decision |
+
+### Tue 22 Dec 2026, 20:40 (Aly + Claude)
+| What changed | From | To | Why |
+|---|---|---|---|
+| M4 (notes) | Waiting | Mostly done; §8.4 note left | Marwan's v2 report (Tue 22): cover fixed, SR9 sentence updated, answered notes removed |
+| M5 (Marwan's AI row) | Open | Done | Filled in v2 |
+| M6 (final PDF) | Waiting | v2 PDF received, not final | Still has 4 placeholders (§8.4; Aly, Eissa, Judy §10 rows) |
+| E1 (check §8) | Open | In progress | Eissa pushed his own section, class diagram and checklist to `eissa/phase2-the-app`; asked Aly for the APK, logins and report |
+| Team total | 9 of 23 (39%) | 10 of 23 (43%) | M5 done |
 
 ### Tue 22 Dec 2026, 13:59 (Aly + Claude)
 | What changed | From | To | Why |
