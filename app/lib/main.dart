@@ -4,6 +4,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:rowguard/auth_gate.dart';
 import 'package:rowguard/config.dart';
 import 'package:rowguard/hospital_time.dart';
+import 'package:rowguard/idle_sign_out.dart';
 
 /// Lets the auth gate clear every screen off the stack when the user signs out.
 final navigatorKey = GlobalKey<NavigatorState>();
@@ -46,8 +47,18 @@ class RowGuardApp extends StatelessWidget {
         useMaterial3: true,
       ),
       home: const AuthGate(),
+      // Above every screen and dialog, so any touch anywhere counts.
+      builder: (context, child) =>
+          IdleSignOut(onIdle: _signOutIfSignedIn, child: child!),
     );
   }
+}
+
+/// SR9. signOut clears the session on the phone BEFORE it calls the server,
+/// so this works offline; a failed server call is ignored on purpose.
+void _signOutIfSignedIn() {
+  final auth = Supabase.instance.client.auth;
+  if (auth.currentSession != null) auth.signOut().ignore();
 }
 
 class _ConfigErrorApp extends StatelessWidget {
