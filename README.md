@@ -1,4 +1,4 @@
-# START HERE: RowGuard, Phase 2 status (updated Tue 22 Dec 2026, 22:30)
+# START HERE: RowGuard, Phase 2 status (updated Tue 22 Dec 2026, 23:43)
 
 **Phase 2 is now due Fri 25 Dec 2026, 23:59 (Cairo time), on Moodle** (extended from Fri 18 Dec). Aly uploads. Internal target: everything to Aly by **Wed 23 Dec, 22:00**, so there are two days spare.
 This page lists what is left and who does it. **It replaces the dates in `docs/phase2/team-plan.pdf`.** Every change to it is recorded in the [change log](#7-change-log) at the bottom.
@@ -33,7 +33,7 @@ This page lists what is left and who does it. **It replaces the dates in `docs/p
 
 Marwan's full report draft is in (`marwan/CN5000_Phase2_RowGuard.docx`, 32 pages). It still has **highlighted notes** addressed to people by name. Each person below answers their notes, then Marwan removes them. The status column is what Aly knows; **nothing is done until the owner says "done" in the group.**
 
-### Progress at a glance (Tue 22 Dec, 22:30)
+### Progress at a glance (Tue 22 Dec, 23:43)
 | Person | Done | Still to do |
 |---|---|---|
 | Aly | 5 of 9 | A2, A3 (rewrite §2 and §4 in own words), A6 (AI-use row), A9 (final check and upload) |
@@ -63,9 +63,9 @@ Marwan's full report draft is in (`marwan/CN5000_Phase2_RowGuard.docx`, 32 pages
 ### Eissa
 | # | What | Status |
 |---|---|---|
-| E1 | **§8 The app:** ~~check Marwan's version~~ **Changed Tue 22: §8 uses Eissa's own text and class diagram** (branch `eissa/phase2-the-app`, facts checked against the code: correct). Tell Marwan when it is final | In progress: text ready, waiting for Eissa's "final" |
-| E2 | From the **new** APK (rebuilt Tue 22 with SR9; Aly sends it privately), send Marwan 3 screenshots: doctor Home, nurse Home, New patient. If you can, also re-take manager Home and admin Home (they still show the old "Coming next" tiles) | Open |
-| E3 | Fill your row of the §10 AI-use appendix | Open |
+| E1 | **§8 The app:** ~~check Marwan's version~~ **Changed Tue 22: §8 uses Eissa's text and class diagram** (branch `eissa/phase2-the-app`, facts checked against the code: correct). It was drafted with Claude: rewrite anything you would not say yourself, then tell Marwan "my §8 is final" | In progress: Eissa rewriting |
+| E2 | From the **new** APK (rebuilt Tue 22 with SR9; Aly sent it to Eissa privately on Tue 22), send Marwan 3 screenshots: doctor Home, nurse Home, New patient. If you can, also re-take manager Home and admin Home (they still show the old "Coming next" tiles) | Open |
+| E3 | Fill your row of the §10 AI-use appendix. Must say Claude drafted §8 and checked it against the code | Open |
 
 ### Marwan
 | # | What | Status |
@@ -94,7 +94,7 @@ Marwan's full report draft is in (`marwan/CN5000_Phase2_RowGuard.docx`, 32 pages
 **Backup rule:** if you are stuck or late, tell Aly at once.
 
 ### Decided (Tue 22)
-- **§8 The app uses Eissa's own text and class diagram**, with Marwan's existing figures plus the 3 new screenshots. Eissa is credited for §8. Why: he defends §8 in the January viva, and his text is in his own words and correct against the code.
+- **§8 The app uses Eissa's own text and class diagram**, with Marwan's existing figures plus the 3 new screenshots. Eissa is credited for §8. Why: he defends §8 in the January viva, and his text is correct against the code. **Correction (Tue 22, later):** Eissa says his text was drafted with Claude, not fully in his own words. He is rewriting what he would not say himself and will declare it in his §10 row.
 
 ### Decided (Wed 16)
 - **Admin "Add staff" screen: dropped for Phase 2.** The report says the admin adds staff in the Supabase dashboard, and the database rules already enforce it. The manager's statistics are on the manager's dashboard. Both "Coming next" tiles are removed from the app.
@@ -132,6 +132,18 @@ Marwan's full report draft is in (`marwan/CN5000_Phase2_RowGuard.docx`, 32 pages
 ## 7. Change log
 
 Newest first. Every update to this page adds an entry: what changed, from what to what, and why. Times are Cairo time.
+
+### Tue 22 Dec 2026, 23:43 (Aly + Claude)
+| What changed | From | To | Why |
+|---|---|---|---|
+| Eissa's request (APK, report) | Not sent | Sent privately by Aly | Eissa needs the new APK for E2 and Marwan's v2 report for E1 |
+
+### Tue 22 Dec 2026, 23:42 (Aly + Claude)
+| What changed | From | To | Why |
+|---|---|---|---|
+| "Decided (Tue 22)" reason for §8 | "his text is in his own words" | Drafted with Claude; Eissa rewriting and declaring it in §10 | Eissa corrected it himself (message to Aly). The decision to use his §8 stands |
+| E1 | Waiting for "final" | Eissa rewriting his §8, then tells Marwan "final" | Same |
+| E3 | Fill AI-use row | Must declare that Claude drafted §8 | Same |
 
 ### Tue 22 Dec 2026, 22:30 (Aly + Claude)
 | What changed | From | To | Why |
