@@ -1,4 +1,4 @@
-# START HERE: RowGuard, Phase 2 status (updated Tue 22 Dec 2026, 23:43)
+# START HERE: RowGuard, Phase 2 status (updated Tue 22 Dec 2026, 23:51)
 
 **Phase 2 is now due Fri 25 Dec 2026, 23:59 (Cairo time), on Moodle** (extended from Fri 18 Dec). Aly uploads. Internal target: everything to Aly by **Wed 23 Dec, 22:00**, so there are two days spare.
 This page lists what is left and who does it. **It replaces the dates in `docs/phase2/team-plan.pdf`.** Every change to it is recorded in the [change log](#7-change-log) at the bottom.
@@ -33,7 +33,7 @@ This page lists what is left and who does it. **It replaces the dates in `docs/p
 
 Marwan's full report draft is in (`marwan/CN5000_Phase2_RowGuard.docx`, 32 pages). It still has **highlighted notes** addressed to people by name. Each person below answers their notes, then Marwan removes them. The status column is what Aly knows; **nothing is done until the owner says "done" in the group.**
 
-### Progress at a glance (Tue 22 Dec, 23:43)
+### Progress at a glance (Tue 22 Dec, 23:51)
 | Person | Done | Still to do |
 |---|---|---|
 | Aly | 5 of 9 | A2, A3 (rewrite §2 and §4 in own words), A6 (AI-use row), A9 (final check and upload) |
@@ -132,6 +132,11 @@ Marwan's full report draft is in (`marwan/CN5000_Phase2_RowGuard.docx`, 32 pages
 ## 7. Change log
 
 Newest first. Every update to this page adds an entry: what changed, from what to what, and why. Times are Cairo time.
+
+### Tue 22 Dec 2026, 23:51 (Aly + Claude)
+| What changed | From | To | Why |
+|---|---|---|---|
+| Eissa's test logins | Not sent | Sent privately by Aly | Eissa now has the APK, the report and the logins: E1 and E2 are unblocked |
 
 ### Tue 22 Dec 2026, 23:43 (Aly + Claude)
 | What changed | From | To | Why |
