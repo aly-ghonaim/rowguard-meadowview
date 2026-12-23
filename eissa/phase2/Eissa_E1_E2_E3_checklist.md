@@ -1,5 +1,7 @@
 # Eissa: E1, E2, E3 checklist (due to Aly Wed 23 Dec, 22:00)
 
+> **Done on Wed 23 Dec.** This was the working checklist. The final files and notes are in `Eissa_note_for_Marwan.md`.
+
 Facts checked by Claude against `app/lib/` and `supabase/migrations/` at `da7355e`.
 Not checked: Marwan's §8 itself, because the report is not in this repo.
 
