@@ -133,6 +133,11 @@ Marwan's full report draft is in (`marwan/CN5000_Phase2_RowGuard.docx`, 32 pages
 
 Newest first. Every update to this page adds an entry: what changed, from what to what, and why. Times are Cairo time.
 
+### Wed 23 Dec 2026, 13:43 (Aly + Claude)
+| What changed | From | To | Why |
+|---|---|---|---|
+| Eissa's §8 file (branch `eissa/phase2-the-app`, commit `fa44c75`, Tue 23:40) | Unnumbered, 18 empty screenshot slots | Numbered 8.1–8.4, Figure 8.1 class diagram; §8.4 keeps Marwan's 8.2–8.12 and adds 8.13–8.15 (doctor Home, nurse Home, New patient) | Matches the Tue 22 decision. Wording otherwise unchanged, so the rewrite is not done yet; no screenshots pushed. E1 stays in progress |
+
 ### Tue 22 Dec 2026, 23:51 (Aly + Claude)
 | What changed | From | To | Why |
 |---|---|---|---|
