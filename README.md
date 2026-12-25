@@ -1,4 +1,4 @@
-# START HERE: RowGuard, Phase 2 status (updated Thu 24 Dec 2026, 00:57)
+# START HERE: RowGuard, Phase 2 status (updated Fri 25 Dec 2026, 18:28)
 
 **Phase 2 is now due Fri 25 Dec 2026, 23:59 (Cairo time), on Moodle** (extended from Fri 18 Dec). Aly uploads. Internal target: everything to Aly by **Wed 23 Dec, 22:00**, so there are two days spare.
 This page lists what is left and who does it. **It replaces the dates in `docs/phase2/team-plan.pdf`.** Every change to it is recorded in the [change log](#7-change-log) at the bottom.
@@ -33,15 +33,15 @@ This page lists what is left and who does it. **It replaces the dates in `docs/p
 
 Marwan's full report draft is in (`marwan/CN5000_Phase2_RowGuard.docx`, 32 pages). It still has **highlighted notes** addressed to people by name. Each person below answers their notes, then Marwan removes them. The status column is what Aly knows; **nothing is done until the owner says "done" in the group.**
 
-### Progress at a glance (Thu 24 Dec, 00:57)
+### Progress at a glance (Fri 25 Dec, 18:28)
 | Person | Done | Still to do |
 |---|---|---|
-| Aly | 5 of 9 | A2, A3 (rewrite §2 and §4 in own words), A6 (AI-use row), A9 (final check and upload) |
+| Aly | 6 of 9 | A9 upload tonight. A2, A3: §2 and §4 go in as drafted (declared in §10) |
 | Eissa | 3 of 3 | Nothing for Phase 2 (in the v3 report) |
-| Marwan | 5 of 6 | M6 (final PDF, after Aly's and Judy's §10 rows) |
+| Marwan | 6 of 6 | Nothing (final PDF made from his v3) |
 | Badrawy | 1 of 2 | B2 (viva prep for January) |
 | Judy | 1 of 3 | J2 (proofread: can start on v3 now), J3 (her "what I checked" cell in §10) |
-| **Team** | **15 of 23 items (65%)** | By effort, Phase 2 is about **95%** done: the database, app and report draft are finished; what is left is checking, wording and packaging |
+| **Team** | **17 of 23 items (74%)** | By effort, Phase 2 is about **95%** done: the database, app and report draft are finished; what is left is checking, wording and packaging |
 
 **Whole project (80 marks):** Phase 1 (16) done · Phase 2 (20) about 95% · Phase 3 (20) not started · Final (24) about 5% (SR9 built). About **36 of 80, roughly 45%**. Percentages by effort are estimates, not measurements.
 
@@ -55,10 +55,10 @@ Marwan's full report draft is in (`marwan/CN5000_Phase2_RowGuard.docx`, 32 pages
 | A3 | **§4 Indexes and §1.4:** confirm or rewrite the text. Either swap in your own Supabase screenshots or tell Marwan to delete the notes | Open (every fact in §4 checked on Tue 22: all correct; keep the local PostgreSQL figures, as decided) |
 | A4 | **SR9 (automatic sign-out after 5 minutes):** it is not in the app. Tell Marwan: "future work" for Phase 2, or build it before the January demo | **Done** (Tue 22): built, 4 new tests, new APK. Tell Marwan SR9 is implemented. Still to do: try it once on the emulator |
 | A5 | Check your surname on the cover ("Ghoneim") | **Done** (Tue 22): it must be **Ghonaim**. Tell Marwan |
-| A6 | Fill your row of the §10 AI-use appendix | Open |
+| A6 | Fill your row of the §10 AI-use appendix | **Done** (Fri 25): in the final PDF, from the Tue 22 draft |
 | A7 | Chase the TA for written confirmation that Judy is on the team (decides which report version is uploaded) | **Done** (Sat 19): Judy is officially on the team |
 | A8 | Build `RowGuard_app.zip` (`app/` without `build/`) | **Done** (Tue 22): in `share/`, includes SR9, checked: no `.env`, no `build/`, no keys |
-| A9 | Final check of all 3 files, then upload | Open |
+| A9 | Final check of all 3 files, then upload | Files checked Fri 25 18:28 (`share/CN5000_Phase2_RowGuard.pdf`, `marwan/CN5000_Phase2_RowGuard.sql`, `share/RowGuard_app.zip`). Upload open |
 
 ### Eissa
 | # | What | Status |
@@ -75,7 +75,7 @@ Marwan's full report draft is in (`marwan/CN5000_Phase2_RowGuard.docx`, 32 pages
 | M3 | Add Eissa's screenshots as Figures 8.13 to 8.15 (and replace 8.11, 8.12 if new ones come) | **Done** (v3, Thu 24): 8.11 to 8.15 in |
 | M4 | **New (Tue 22): replace the §8 text and Figure 8.1 with Eissa's** (`eissa/phase2/Phase2_TheApp_Eissa.docx`, `Eissa_ClassDiagram_Phase2.png` on his branch). Keep your figures 8.2–8.12 and add the 3 new screenshots. Cover: §8 "Written by" = Eissa. This also fixes two errors in the old §8 (the FR8 sentence said the §6 policies apply in the Supabase dashboard, which skips RLS; §8.2 called the nurse's tap new). Then remove each highlighted note once its owner answers: cover, §1.4, §2, §4, the SR9 sentence in §8, §8.4, the TC10/TC11 sentence in §9 | **Done** (v3, Thu 24): Eissa's §8 and Figure 8.1 in, cover credits §8 to Eissa, notes removed. The §2/§4 text is unchanged: A2/A3 still open |
 | M5 | Fill your own §10 row: what you checked and changed, and that you can explain §3 and §5 | **Done** (v2, Tue 22) |
-| M6 | Export the final PDF and send it to Aly. **Use the "with Judy" version** (`CN5000_Phase2_RowGuard_with_Judy.docx`): Judy is confirmed. Carry every other fix into that file | v3 PDF sent Thu 24 (32 pages), **not final**: only Aly's §10 row and Judy's "what I checked" cell are still placeholders. Also: his `.sql` copy is misnamed `...RowGuardp.sql` (same content); upload `CN5000_Phase2_RowGuard.sql` |
+| M6 | Export the final PDF and send it to Aly. **Use the "with Judy" version** (`CN5000_Phase2_RowGuard_with_Judy.docx`): Judy is confirmed. Carry every other fix into that file | **Done** (Fri 25): final PDF made from his v3 by rebuilding only §10 (page 32): Aly's row filled, Eissa's and Judy's rows reworded to "I used Claude to…", Judy's empty cell now a dash. Pages 1–31 unchanged. Also: his `.sql` copy is misnamed `...RowGuardp.sql` (same content); upload `CN5000_Phase2_RowGuard.sql` |
 
 ### Badrawy
 | # | What | Status |
@@ -132,6 +132,15 @@ Marwan's full report draft is in (`marwan/CN5000_Phase2_RowGuard.docx`, 32 pages
 ## 7. Change log
 
 Newest first. Every update to this page adds an entry: what changed, from what to what, and why. Times are Cairo time.
+
+### Fri 25 Dec 2026, 18:28 (Aly + Claude)
+| What changed | From | To | Why |
+|---|---|---|---|
+| Final PDF | v3 with placeholders in §10 | `share/CN5000_Phase2_RowGuard.pdf` | No v3 .docx was available, so Claude rebuilt only the §10 table on page 32 of the v3 PDF; pages 1–31 checked unchanged |
+| A6, M6 | Open / not final | Done | Aly's row filled; final PDF made |
+| §10 Eissa and Judy | "Drafted…/Claude (AI) operated…" | "I used Claude to…" | Aly's wording; the facts of what Claude did are kept |
+| J3 | Open | Still open (cell shows a dash) | Judy did not send her cell |
+| Team | 15 of 23 (65%) | 17 of 23 (74%) | |
 
 ### Thu 24 Dec 2026, 00:57 (Aly + Claude)
 | What changed | From | To | Why |
