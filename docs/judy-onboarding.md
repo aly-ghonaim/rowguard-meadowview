@@ -20,8 +20,8 @@ The same project is marked by two modules. Each tutor marks only their own part,
 
 | Module | Tutor | What they mark |
 |---|---|---|
-| CN5000 Database Systems | Dr Moataz Samy (TA: Safwa Ibrahim) | The database: design, tables, SQL, security rules, audit logs, backups |
-| CN5009 Mental Wealth | Dr Marwa | The app, the risk analysis, security policies, testing, accessibility, the presentation |
+| CN5000 Database Systems | Dr Moataz Sami (TA: Sarah Hany) | The database: design, tables, SQL, security rules, audit logs, backups |
+| CN5009 Mental Wealth | Dr Marwa Soliman (TA: Safwa Ibrahim) | The app, the risk analysis, security policies, testing, accessibility, the presentation |
 
 The final presentation is on **Wed 13 or Thu 14 Jan 2027** (our day is still to be confirmed). In 15 minutes we show the app working live on our database, then answer "red-team" questions: another team and the tutor try to find holes in our design.
 
@@ -200,4 +200,4 @@ All our files are in our private GitHub repository, `rowguard-meadowview` (Aly w
 | `badrawy/RowGuard_Phase1_Badrawy_final.docx` | The risk register, requirements and role table |
 | `marwan/RowGuard_Phase1.sql` | The SQL that creates our tables |
 
-**Questions:** ask Aly first. For course questions (deadlines, team rules), the TA, Safwa Ibrahim, is the first contact.
+**Questions:** ask Aly first. For course questions (deadlines, team rules), the CN5000 TA, Sarah Hany, is the first contact (Safwa Ibrahim is the CN5009 TA).

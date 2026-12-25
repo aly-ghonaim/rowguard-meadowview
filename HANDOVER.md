@@ -6,7 +6,7 @@ Written Sat 19 Dec 2026, 18:15; updated Fri 25 Dec 2026, 19:32 (Cairo time), on 
 
 ## 1. What this project is
 
-- **RowGuard**: a university team project (UEL @ EUE, Term A 2026/27) marked by two modules: **CN5000 Database Systems** (Dr Moataz, marks the database) and **CN5009 Mental Wealth** (Dr Marwa, marks the app and professional side).
+- **RowGuard**: a university team project (UEL @ EUE, Term A 2026/27) marked by two modules: **CN5000 Database Systems** (Dr Moataz Sami, TA Sarah Hany; marks the database) and **CN5009 Mental Wealth** (Dr Marwa Soliman, TA Safwa Ibrahim; marks the app and professional side).
 - **What we build**: one secure **Flutter Android app** on one **Supabase (PostgreSQL)** database for the **Outpatient Appointments** department of the fictional Meadowview Community Hospital.
 - **Core security idea**: the database decides who sees what (Row-Level Security), not the app. A receptionist has no path to diagnoses, a doctor sees only their own patients, a deactivated login gets nothing.
 - **Team**: Aly (team lead and database lead; the person you work with), Eissa (Flutter), Badrawy (security), Marwan (documentation), Judy (testing and proofreading, officially on the team since Sat 19 Dec).

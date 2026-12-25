@@ -17,7 +17,7 @@ This page lists what is left and who does it. **It replaces the dates in `docs/p
 ## 1. The project in 30 seconds
 
 - **What:** a secure Android app (Flutter) on a Supabase (PostgreSQL) database for the **Outpatient Appointments** department of the fictional Meadowview Community Hospital.
-- **Modules:** CN5000 Database Systems (Dr Moataz) and CN5009 Mental Wealth (Dr Marwa).
+- **Modules:** CN5000 Database Systems (Dr Moataz Sami) and CN5009 Mental Wealth (Dr Marwa Soliman).
 - **Team RowGuard:** Aly (lead, database), Eissa (Flutter), Badrawy (security), Marwan (documentation), and Judy (testing and proofreading; officially on the team since Sat 19 Dec).
 - **The core security idea:** the database itself decides who sees what (Row-Level Security), not the app. A receptionist has no path to diagnoses; a doctor sees only their own patients; a deactivated login gets nothing.
 
