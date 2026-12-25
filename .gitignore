@@ -26,3 +26,6 @@ Thumbs.db
 
 # Files to send to teammates privately (APK has the app config baked in)
 share/
+
+# Final upload pack (report has student IDs on the cover)
+submission/

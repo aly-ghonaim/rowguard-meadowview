@@ -1,6 +1,6 @@
 # HANDOVER: for a new Claude Code session
 
-Written Sat 19 Dec 2026, 18:15 (Cairo time), at the end of a long session. Read this file first, then `README.md` (the team's live to-do list and change log). If `CLAUDE.md` exists in this folder, read it too: it is the full project brief, but it is gitignored, so a fresh clone won't have it. The essentials from it are copied below.
+Written Sat 19 Dec 2026, 18:15; updated Fri 25 Dec 2026, 19:32 (Cairo time), on Phase 2 upload day. Read this file first, then `README.md` (the team's live to-do list and change log). If `CLAUDE.md` exists in this folder, read it too: it is the full project brief, but it is gitignored, so a fresh clone won't have it. The essentials from it are copied below.
 
 ---
 
@@ -15,8 +15,7 @@ Written Sat 19 Dec 2026, 18:15 (Cairo time), at the end of a long session. Read 
 
 | What | When |
 |---|---|
-| Internal target: every section to Aly | Wed 23 Dec 2026, 22:00 |
-| **Phase 2 (Implementation, 20 marks) on Moodle** | **Fri 25 Dec 2026, 23:59** (extended twice; 23:59 assumed) |
+| **Phase 2 (Implementation, 20 marks) on Moodle** | **Fri 25 Dec 2026, 23:59**: upload pack ready in `submission/` |
 | Phase 3 (Security and administration, 20 marks) | TBA |
 | Final portfolio + 15-min demo + red-team defence (24 marks) | Wed 13 / Thu 14 Jan 2027, 10:00–16:00, Lab 323 (team's day TBC) |
 
@@ -48,13 +47,17 @@ Written Sat 19 Dec 2026, 18:15 (Cairo time), at the end of a long session. Read 
 - Small changes. One migration per change. **Never edit a committed migration**; add a new numbered one.
 - Log meaningful AI-written work in `docs/ai-use-log.md` (gitignored, local only): date, what, what Aly changed.
 
-## 5. State at handover (verified Sat 19 Dec, 18:10)
+## 5. State at handover (Fri 25 Dec, 19:32)
 
-- `main` = `origin/main` at `75dd174`. Nothing project-related waiting to push.
-- `supabase/tests`: `npm test` → **ALL OK** (role/RLS test + EXPLAIN/index test).
-- `app/`: `flutter test` → **36 tests pass**. Flutter 3.47.7 stable.
-- Live Supabase project: migrations 0001–0004 run by Aly; **0005 and the bulk test data have not been confirmed as run on Supabase**. Public sign-ups are **off** (redo on any fresh project: Authentication → Sign In / Providers).
-- Marwan's 32-page Phase 2 report draft exists on Aly's laptop (untracked, has student IDs). It still has highlighted notes for Aly and Eissa; see README §3.
+- `main` = `origin/main` at `f23a890`. Local only, not pushed: this file and a 2-line `.gitignore` addition (`submission/`).
+- **`submission/`** (gitignored; the PDF cover has student IDs) holds the 3 Phase 2 upload files, byte-checked against their sources:
+  - `CN5000_Phase2_RowGuard.pdf`: Marwan's v3 PDF with only page 32 (§10 AI use) rebuilt by `share/fix10_section10.py` (no .docx of v3 existed). Pages 1–31 unchanged. §10 was shortened on 25 Dec; every row still says what AI did and what the member did. Judy's "what we changed" cell is a dash (she never sent it).
+  - `CN5000_Phase2_RowGuard.sql`: migrations 0001–0005 + `queries.sql`, unchanged since 19 Dec.
+  - `RowGuard_app.zip`: the `app/` folder, no `.env`/`build/`/APK, includes SR9.
+- `app/`: **40 tests pass**, including SR9 (5-minute idle sign-out, `app/lib/idle_sign_out.dart`). SR9 never tried by hand on the emulator.
+- `supabase/tests`: `npm test` → ALL OK (last run 22 Dec).
+- Live Supabase: migrations 0001–0004 run by Aly; **0005 and the bulk test data still not confirmed as run**. Public sign-ups off.
+- Eissa's branch `eissa/phase2-the-app` is not merged (its files are already in the report).
 
 ## 6. Architecture
 
@@ -102,11 +105,7 @@ Windows notes: the shell is Git Bash or PowerShell. Python 3.12 has pypdf, pytho
 
 ## 8. What is left
 
-**Phase 2 (live list with owners: `README.md` §3).** Where Claude can help Aly directly:
-- **A2 / A3:** help Aly rewrite §2 Normalisation and confirm §4 Indexes *in his own words* (source: `docs/phase2/normalisation-draft.md`, `supabase/explain_indexes.sql`).
-- **A4, SR9 (automatic sign-out after 5 minutes of inactivity):** not in the app. Aly must decide: list it as future work, or build it (about 20 lines: an inactivity timer in the app that calls `signOut`, plus a test).
-- **A8:** build `RowGuard_app.zip`: the `app/` folder without `build/`, `.dart_tool/` and **without `.env`**. Check the zip listing before handing it over.
-- **A9:** final check of the 3 hand-in files (report PDF, `CN5000_Phase2_RowGuard.sql`, app zip): names consistent, no keys or passwords in screenshots, every figure captioned.
+**Phase 2:** Aly uploads the 3 files in `submission/` on Moodle by Fri 25 Dec, 23:59, after checking his own §10 row on page 32. Then mark A9 done in `README.md` §3. Live list with owners: `README.md` §3.
 
 **Phase 3 (not started; don't start before Phase 2 is uploaded unless Aly asks):**
 - PL/pgSQL functions with exception handling, called via `supabase.rpc()`.
@@ -116,7 +115,7 @@ Windows notes: the shell is Git Bash or PowerShell. Python 3.12 has pypdf, pytho
 - Multi-step operations as one transactional function, optimistic locking with a version column.
 - `pg_dump` backup via Supabase CLI, stated RPO/RTO, tested restore into a fresh project.
 
-**Before the January demo:** give each test login its own strong password; build or formally drop SR9; re-take any screenshots that show the old "Coming next" tiles.
+**Before the January demo:** give each test login its own strong password (today two passwords are shared by all logins); try SR9 on the emulator; viva prep for everyone, especially Eissa (kept Claude's §8 wording) and Judy (Claude ran her tests); confirm 0005 is on live Supabase.
 
 ## 9. Decisions already made (don't reopen without Aly)
 
@@ -130,6 +129,9 @@ Windows notes: the shell is Git Bash or PowerShell. Python 3.12 has pypdf, pytho
 | Europe/London hard-coded | One hospital; simpler |
 | Repo stays public (Wed 16 Dec) | Aly's choice |
 | Report uses the "with Judy" version (Sat 19 Dec) | Judy officially confirmed |
+| §8 is Eissa's text and class diagram (Tue 22 Dec) | He defends it in the viva |
+| SR9 built, not deferred (Tue 22 Dec) | Lost-phone threat; needed for the demo |
+| §10 says "I used Claude to…" with the facts kept; no paraphrasing to dodge AI detection (25 Dec) | Honest declaration protects the team in the viva |
 | Database evidence in the report comes from a local PostgreSQL 16 copy, stated as such | Honest; Supabase screenshots optional |
 
 ## 10. Known risks and loose ends
@@ -138,4 +140,6 @@ Windows notes: the shell is Git Bash or PowerShell. Python 3.12 has pypdf, pytho
 - `docs/phase2/team-plan.pdf` and Judy's guide still show older dates; `README.md` overrides them.
 - `CLAUDE.md` (local) still calls the repo "private"; it's public.
 - Free-tier Supabase projects pause after a week without activity; the whole database must stay rebuildable from `supabase/migrations/` + `seed.sql`.
+- §9 (page 29) still says "Claude (AI) operated the app"; left as Judy's method statement.
+- Never upload `marwan/CN5000_Phase2_RowGuardp.sql` (misnamed duplicate).
 - Uncommitted on purpose: `eissa/e.zip` deletion (not confirmed with Eissa), `docs/phase2/permission-matrix-draft.md` (line endings only), WhatsApp images, `note.txt`.
