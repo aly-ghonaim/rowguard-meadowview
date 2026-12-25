@@ -1,4 +1,4 @@
-# START HERE: RowGuard, Phase 2 status (updated Fri 25 Dec 2026, 18:28)
+# START HERE: RowGuard, Phase 2 status (updated Fri 25 Dec 2026, 20:37)
 
 **Phase 2 is now due Fri 25 Dec 2026, 23:59 (Cairo time), on Moodle** (extended from Fri 18 Dec). Aly uploads. Internal target: everything to Aly by **Wed 23 Dec, 22:00**, so there are two days spare.
 This page lists what is left and who does it. **It replaces the dates in `docs/phase2/team-plan.pdf`.** Every change to it is recorded in the [change log](#7-change-log) at the bottom.
@@ -36,12 +36,12 @@ Marwan's full report draft is in (`marwan/CN5000_Phase2_RowGuard.docx`, 32 pages
 ### Progress at a glance (Fri 25 Dec, 18:28)
 | Person | Done | Still to do |
 |---|---|---|
-| Aly | 6 of 9 | A9 upload tonight. A2, A3: §2 and §4 go in as drafted (declared in §10) |
+| Aly | 7 of 9 | A2, A3: §2 and §4 went in as drafted (declared in §10); be ready to explain them in the viva |
 | Eissa | 3 of 3 | Nothing for Phase 2 (in the v3 report) |
 | Marwan | 6 of 6 | Nothing (final PDF made from his v3) |
 | Badrawy | 1 of 2 | B2 (viva prep for January) |
 | Judy | 1 of 3 | J2 (proofread: can start on v3 now), J3 (her "what I checked" cell in §10) |
-| **Team** | **17 of 23 items (74%)** | By effort, Phase 2 is about **95%** done: the database, app and report draft are finished; what is left is checking, wording and packaging |
+| **Team** | **18 of 23 items (78%)** | By effort, Phase 2 is about **95%** done: the database, app and report draft are finished; what is left is checking, wording and packaging |
 
 **Whole project (80 marks):** Phase 1 (16) done · Phase 2 (20) about 95% · Phase 3 (20) not started · Final (24) about 5% (SR9 built). About **36 of 80, roughly 45%**. Percentages by effort are estimates, not measurements.
 
@@ -58,7 +58,7 @@ Marwan's full report draft is in (`marwan/CN5000_Phase2_RowGuard.docx`, 32 pages
 | A6 | Fill your row of the §10 AI-use appendix | **Done** (Fri 25): in the final PDF, from the Tue 22 draft |
 | A7 | Chase the TA for written confirmation that Judy is on the team (decides which report version is uploaded) | **Done** (Sat 19): Judy is officially on the team |
 | A8 | Build `RowGuard_app.zip` (`app/` without `build/`) | **Done** (Tue 22): in `share/`, includes SR9, checked: no `.env`, no `build/`, no keys |
-| A9 | Final check of all 3 files, then upload | Files checked Fri 25 18:28 (`share/CN5000_Phase2_RowGuard.pdf`, `marwan/CN5000_Phase2_RowGuard.sql`, `share/RowGuard_app.zip`). Upload open |
+| A9 | Final check of all 3 files, then upload | Files checked Fri 25 18:28 (`share/CN5000_Phase2_RowGuard.pdf`, `marwan/CN5000_Phase2_RowGuard.sql`, `share/RowGuard_app.zip`). **Done**: uploaded to CN5000 Moodle Fri 25 Dec, 20:35, from `submission/` |
 
 ### Eissa
 | # | What | Status |
@@ -132,6 +132,18 @@ Marwan's full report draft is in (`marwan/CN5000_Phase2_RowGuard.docx`, 32 pages
 ## 7. Change log
 
 Newest first. Every update to this page adds an entry: what changed, from what to what, and why. Times are Cairo time.
+
+### Fri 25 Dec 2026, 20:37 (Aly + Claude)
+| What changed | From | To | Why |
+|---|---|---|---|
+| A9 (upload) | Open | Done: the 3 files in `submission/` uploaded to CN5000 Moodle | Phase 2 handed in before the 23:59 deadline |
+| Team | 17 of 23 (74%) | 18 of 23 (78%) | A9 done |
+
+### Fri 25 Dec 2026, 20:31 (Aly + Claude)
+| What changed | From | To | Why |
+|---|---|---|---|
+| Migration 0005 (indexes) on live Supabase | Not confirmed since 19 Dec | Run by Aly in the SQL Editor: "Success. No rows returned" | The report's section 4 describes these indexes, and the tutor can open the project |
+| Final PDF | §10 per-member rows; cover TA "Safwa Ibrahim", tutor "Samy" | Cover: Dr Moataz Sami, TA Sarah Hany; §10 person-first ("What I did" / "How I used Claude"), Eissa's own wording; upload pack in `submission/` (gitignored) | Name corrections from Aly; teammates said the old table read as if Claude did everything (facts kept) |
 
 ### Fri 25 Dec 2026, 18:28 (Aly + Claude)
 | What changed | From | To | Why |

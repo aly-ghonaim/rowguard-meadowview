@@ -1,6 +1,6 @@
 # HANDOVER: for a new Claude Code session
 
-Written Sat 19 Dec 2026, 18:15; updated Fri 25 Dec 2026, 19:32 (Cairo time), on Phase 2 upload day. Read this file first, then `README.md` (the team's live to-do list and change log). If `CLAUDE.md` exists in this folder, read it too: it is the full project brief, but it is gitignored, so a fresh clone won't have it. The essentials from it are copied below.
+Written Sat 19 Dec 2026, 18:15; updated Fri 25 Dec 2026, 20:37 (Cairo time). Phase 2 was uploaded to CN5000 Moodle on Fri 25 Dec, 20:35. Read this file first, then `README.md` (the team's live to-do list and change log). If `CLAUDE.md` exists in this folder, read it too: it is the full project brief, but it is gitignored, so a fresh clone won't have it. The essentials from it are copied below.
 
 ---
 
@@ -56,7 +56,7 @@ Written Sat 19 Dec 2026, 18:15; updated Fri 25 Dec 2026, 19:32 (Cairo time), on 
   - `RowGuard_app.zip`: the `app/` folder, no `.env`/`build/`/APK, includes SR9.
 - `app/`: **40 tests pass**, including SR9 (5-minute idle sign-out, `app/lib/idle_sign_out.dart`). SR9 never tried by hand on the emulator.
 - `supabase/tests`: `npm test` → ALL OK (last run 22 Dec).
-- Live Supabase: migrations 0001–0004 run by Aly; **0005 and the bulk test data still not confirmed as run**. Public sign-ups off.
+- Live Supabase: migrations 0001–0005 run by Aly (0005 on Fri 25 Dec, 20:30: "Success. No rows returned"). Bulk test data not run there (it's only for the local EXPLAIN evidence). Public sign-ups off.
 - Eissa's branch `eissa/phase2-the-app` is not merged (its files are already in the report).
 
 ## 6. Architecture
@@ -105,7 +105,7 @@ Windows notes: the shell is Git Bash or PowerShell. Python 3.12 has pypdf, pytho
 
 ## 8. What is left
 
-**Phase 2:** Aly uploads the 3 files in `submission/` on Moodle by Fri 25 Dec, 23:59, after checking his own §10 row on page 32. Then mark A9 done in `README.md` §3. Live list with owners: `README.md` §3.
+**Phase 2: uploaded** (Fri 25 Dec, 20:35, the 3 files in `submission/`). Next CN5000 work is Phase 3. Live list with owners: `README.md` §3.
 
 **Phase 3 (not started; don't start before Phase 2 is uploaded unless Aly asks):**
 - PL/pgSQL functions with exception handling, called via `supabase.rpc()`.
@@ -115,7 +115,7 @@ Windows notes: the shell is Git Bash or PowerShell. Python 3.12 has pypdf, pytho
 - Multi-step operations as one transactional function, optimistic locking with a version column.
 - `pg_dump` backup via Supabase CLI, stated RPO/RTO, tested restore into a fresh project.
 
-**Before the January demo:** give each test login its own strong password (today two passwords are shared by all logins); try SR9 on the emulator; viva prep for everyone, especially Eissa (kept Claude's §8 wording) and Judy (Claude ran her tests); confirm 0005 is on live Supabase.
+**Before the January demo:** give each test login its own strong password (today two passwords are shared by all logins); try SR9 on the emulator; viva prep for everyone, especially Eissa (kept Claude's §8 wording) and Judy (Claude ran her tests).
 
 ## 9. Decisions already made (don't reopen without Aly)
 
