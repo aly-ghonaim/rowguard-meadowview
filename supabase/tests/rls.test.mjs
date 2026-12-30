@@ -4,10 +4,11 @@
 // Run: cd supabase/tests && npm install && npm test
 import { PGlite } from '@electric-sql/pglite';
 import { pg_trgm } from '@electric-sql/pglite/contrib/pg_trgm';
+import { pgcrypto } from '@electric-sql/pglite/contrib/pgcrypto';
 import { readFileSync, readdirSync } from 'node:fs';
 
 const R = (f) => readFileSync(new URL('../' + f, import.meta.url), 'utf8');
-const db = new PGlite({ extensions: { pg_trgm } });
+const db = new PGlite({ extensions: { pg_trgm, pgcrypto } });
 let fail = 0;
 const ok = (cond, msg) => { console.log((cond ? 'ok   ' : 'FAIL ') + msg); if (!cond) fail++; };
 const rows = async (sql) => (await db.query(sql)).rows;
@@ -21,7 +22,12 @@ create function auth.uid() returns uuid language sql stable as $$ select nullif(
 create role anon; create role authenticated;
 grant usage on schema public, auth to anon, authenticated;
 grant execute on function auth.uid() to anon, authenticated;
-alter default privileges in schema public grant all on tables to anon, authenticated;`);
+alter default privileges in schema public grant all on tables to anon, authenticated;
+-- Fake Vault for 0010 (test key only).
+create schema vault;
+create table vault.secrets (name text primary key, secret text not null);
+create view vault.decrypted_secrets as select name, secret as decrypted_secret from vault.secrets;
+insert into vault.secrets values ('diagnosis_notes_key', 'test-only-key-not-a-real-secret-0123456789');`);
 
 for (const f of readdirSync(new URL('../migrations/', import.meta.url)).filter((f) => f.endsWith('.sql')).sort()) {
   await db.exec(R('migrations/' + f)); console.log('ran ' + f);
@@ -48,7 +54,8 @@ const as = async (who, sql) => {
   catch (e) { return { error: e.message }; }
   finally { await db.exec(`reset role; select set_config('request.jwt.claim.sub', '', false);`); }
 };
-const count = async (who, table) => (await as(who, `select count(*)::int n from ${table}`)).rows[0].n;
+// 'denied' = the role has no SELECT privilege (0006).
+const count = async (who, table) => { const r = await as(who, `select count(*)::int n from ${table}`); return r.error ? (/permission denied/.test(r.error) ? 'denied' : r.error) : r.rows[0].n; };
 const changed = async (who, sql) => { const r = await as(who, `with x as (${sql} returning 1) select count(*)::int n from x`); return r.error ?? r.rows[0].n; };
 
 // ---- who can READ how many rows. Expected numbers are worked out from the
@@ -75,7 +82,7 @@ const expected = {
   admin1:     [3, 7, 0, 0, 0, 0],
   nurse2:     [0, 0, 0, 0, 0, 0], // deactivated (SR7)
   stranger:   [0, 0, 0, 0, 0, 0], // login with no staff row (SR3)
-  anon:       [0, 0, 0, 0, 0, 0],
+  anon:       ['denied', 'denied', 'denied', 'denied', 'denied', 'denied'] // 0006
 };
 const tables = ['clinic', 'staff', 'patient', 'appointment', 'vital_signs', 'diagnosis'];
 for (const [who, want] of Object.entries(expected)) {
@@ -83,7 +90,7 @@ for (const [who, want] of Object.entries(expected)) {
   for (const t of tables) got.push(await count(who, t));
   ok(JSON.stringify(got) === JSON.stringify(want), `${who.padEnd(10)} reads ${JSON.stringify(got)} (expected ${JSON.stringify(want)})`);
 }
-ok(await count('reception1', 'clinic_session') === 12 && await count('anon', 'clinic_session') === 0, 'staff read the 12 weekly sessions; anon reads none');
+ok(await count('reception1', 'clinic_session') === 12 && await count('anon', 'clinic_session') === 'denied', 'staff read the 12 weekly sessions; anon is denied');
 
 // ---- manager statistics view (FR7): counts, never names
 let r = await as('manager1', 'select sum(today)::int t, count(*)::int c from clinic_appointment_stats');
@@ -114,7 +121,7 @@ ok(await changed('reception1', `update appointment set status='cancelled' where 
 r = await as('reception1', `select count(*)::int n from public.available_slots(${CARD}, ${D1}, ${MON}))`);
 ok(r.rows?.[0]?.n === 12, 'a cancelled slot is free again');
 ok(await changed('doctor1', `update appointment set status='no_show' where starts_at=${at('18:00')}`) === 0, 'doctor changes status: 0 rows (refused silently)');
-ok(await changed('reception1', `delete from appointment where starts_at=${at('18:00')}`) === 0, 'nobody can delete a booking: 0 rows');
+ok(/permission denied/.test(await changed('reception1', `delete from appointment where starts_at=${at('18:00')}`)), 'nobody can delete a booking: permission denied');
 
 // ---- schedule (clinic_session)
 const sess = (wd, from, to) => `insert into clinic_session (clinic_id, doctor_id, weekday, starts, ends) values (${DERM}, ${D1}, ${wd}, '${from}', '${to}')`;
@@ -141,7 +148,7 @@ ok(!r.error, 'doctor writes a diagnosis for their own appointment');
 r = await as('doctor1', `insert into diagnosis (appointment_id, description) values (${doc2Appt}, 'Test')`);
 ok(/row-level security/.test(r.error), "doctor cannot write a diagnosis on another doctor's appointment");
 r = await as('nurse1', `insert into diagnosis (appointment_id, recorded_by, description) values (${todayAppt}, ${D1}, 'Test')`);
-ok(/row-level security/.test(r.error), 'nurse cannot write a diagnosis');
+ok(/row-level security|permission denied/.test(r.error), 'nurse cannot write a diagnosis');
 
 // ---- staff and roles (FR8, SR6)
 ok(await changed('admin1', `update staff set role='doctor' where email='admin1@rowguard.test'`) === 0, 'admin cannot change their own role: 0 rows');
