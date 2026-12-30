@@ -2,6 +2,8 @@
 
 Written Sat 19 Dec 2026, 18:15; updated Fri 25 Dec 2026, 20:37 (Cairo time). Phase 2 was uploaded to CN5000 Moodle on Fri 25 Dec, 20:35. Read this file first, then `README.md` (the team's live to-do list and change log). If `CLAUDE.md` exists in this folder, read it too: it is the full project brief, but it is gitignored, so a fresh clone won't have it. The essentials from it are copied below.
 
+**Newest (Wed 30 Dec 2026, 20:21): Phase 3 is due Fri 8 Jan 2027, 23:59, rehearsal Mon 4 Jan; owners agreed (Badrawy D1/D5/D8, Marwan D2/D7 write-up/D10, Aly D3/D4/D6/D7 run/upload, Eissa D6 screens, Judy D9). Only Aly runs SQL on live. Details: `docs/cn5000/PLAN.md`; the team got the task list in the group.**
+
 **Newer than this file (Tue 29 Dec):** step-by-step plans in `docs/cn5000/PLAN.md` (Phase 3 and final) and `docs/cn5009/PLAN.md`. CN5009 has its own handover and log: `docs/cn5009/HANDOVER.md`, `docs/cn5009/LOG.md`. The upload folder `submission/` is now called `row-guard-sub/`.
 
 ---

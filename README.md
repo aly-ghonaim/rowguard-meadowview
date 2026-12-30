@@ -154,6 +154,11 @@ Marwan's full report draft is in (`marwan/CN5000_Phase2_RowGuard.docx`, 32 pages
 
 Newest first. Every update to this page adds an entry: what changed, from what to what, and why. Times are Cairo time.
 
+### Wed 30 Dec 2026, 20:21 (Aly + Claude)
+| What changed | From | To | Why |
+|---|---|---|---|
+| Team told | Owners only in the repo | Task list for Phase 3 and CN5009 sent to the group; both handovers point to it | Aly asked for the group message |
+
 ### Wed 30 Dec 2026, 20:17 (Aly + Claude)
 | What changed | From | To | Why |
 |---|---|---|---|

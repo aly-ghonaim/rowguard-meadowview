@@ -31,5 +31,5 @@ Read in this order: root [`HANDOVER.md`](../../HANDOVER.md) (rules, architecture
 5. After any status change, update the table in `LOG.md` and add an entry. Database changes go in the root `README.md`.
 6. The repo is public: no student IDs, passwords, keys or participant names.
 
-## Next action
-W0: send the five questions in PLAN section 1. Then W1, W2 and W6 can start; they don't depend on the app.
+## Next action (Wed 30 Dec 2026, 20:21)
+Phase 3 (CN5000) is due Fri 8 Jan, 23:59, so it comes first. W2 moved to Thu 7 Jan and W6 to Fri 8 Jan (see `LOG.md`). W0 (questions to Safwa Ibrahim) is still open: send them. W1, W3 and W7 keep their dates. The team got the task list for both modules in the group.
