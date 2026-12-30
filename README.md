@@ -1,6 +1,7 @@
-# START HERE: RowGuard, Phase 2 status (updated Fri 25 Dec 2026, 20:37)
+# START HERE: RowGuard, project status (updated Wed 30 Dec 2026, 20:17)
 
-**Phase 2 is now due Fri 25 Dec 2026, 23:59 (Cairo time), on Moodle** (extended from Fri 18 Dec). Aly uploads. Internal target: everything to Aly by **Wed 23 Dec, 22:00**, so there are two days spare.
+**Phase 2 was uploaded to CN5000 Moodle on Fri 25 Dec 2026, 20:35.**
+**Next confirmed date: final submission, demo and defence, Wed 13 / Thu 14 Jan 2027, 10:00–16:00, Lab 323** (our day not confirmed). **Phase 3 (20 marks) is due Fri 8 Jan 2027, 23:59, with a rehearsal on Mon 4 Jan** (Dr Moataz's email of 22 Dec).
 This page lists what is left and who does it. **It replaces the dates in `docs/phase2/team-plan.pdf`.** Every change to it is recorded in the [change log](#7-change-log) at the bottom.
 
 > **New Claude Code session taking over the project for Aly?** Read [`HANDOVER.md`](HANDOVER.md) first.
@@ -30,6 +31,26 @@ This page lists what is left and who does it. **It replaces the dates in `docs/p
 | `RowGuard_app.zip` | The `app/` folder with the `build` folder deleted | Aly |
 
 ## 3. What is left, and who does it
+
+### Now (Mon 28 Dec): Phase 3 and the final
+Phase 3 owners agreed Wed 30 Dec; the rest are proposed. Only Aly runs SQL on the live project. **Exact steps and dates:** [CN5000 plan](docs/cn5000/PLAN.md) · [CN5009 plan](docs/cn5009/PLAN.md) · [CN5009 log](docs/cn5009/LOG.md).
+
+| # | What | Owner (proposed) | Status |
+|---|---|---|---|
+| N1 | Find out our final day (13 or 14 Jan) and what CN5009 wants handed in (questions to Safwa Ibrahim). Phase 3 date: found, Fri 8 Jan | Aly | Open |
+| N2 | Phase 3 database: GRANT/REVOKE and pgcrypto (Badrawy, SQL to Aly Fri 1 / Sun 3 Jan); audit triggers (Marwan, Fri 1 Jan); PL/pgSQL functions, version column, transactional booking (Aly, Sat 2 – Sun 3 Jan) | Badrawy, Marwan, Aly | Not started |
+| N3 | Phase 3 backup: Aly runs `pg_dump` and the restore (Tue 5 Jan); Marwan writes RPO/RTO and how the backup is protected (Wed 6 Jan) | Aly, Marwan | Not started |
+| N4 | Phase 3 app: Aly calls the new functions with `rpc()`; Eissa shows a refused action per role (Tue 5 Jan, app freeze) | Aly, Eissa | Not started |
+| N5 | Risk-to-control table; updated permission matrix (Tue 5 Jan) | Badrawy | Not started |
+| N6 | Test every role again after Phase 3 (Thu 7 Jan) | Judy | Waiting for N2, N4 |
+| N11 | Phase 3 report: Marwan assembles each owner's section (Thu 7 Jan, 22:00); Aly checks and uploads (Fri 8 Jan, by 20:00) | Marwan, Aly | Not started |
+| N7 | Final portfolio (3,000–4,000 words), privacy and GDPR section, earlier sections revised from feedback | Marwan, everyone for their own section | Not started |
+| N8 | One-page individual reflection | Everyone | Not started |
+| N9 | CN5009 side (40 marks, own plan): problem statement, risk register with business impact, written policies and procedures, usability and accessibility tests, user guide, executive summary. Risk register moved to Thu 7 Jan and policies/procedures to Fri 8 Jan, after Phase 3 | Judy, Badrawy, Eissa, Marwan | Not started |
+| N10 | Before the demo: a strong separate password per test login; try SR9 on the emulator; viva prep and a 15-minute rehearsal | Aly, everyone | Open |
+
+### Phase 2 record (uploaded Fri 25 Dec)
+The rest of section 3 is kept as it stood at upload.
 
 Marwan's full report draft is in (`marwan/CN5000_Phase2_RowGuard.docx`, 32 pages). It still has **highlighted notes** addressed to people by name. Each person below answers their notes, then Marwan removes them. The status column is what Aly knows; **nothing is done until the owner says "done" in the group.**
 
@@ -132,6 +153,25 @@ Marwan's full report draft is in (`marwan/CN5000_Phase2_RowGuard.docx`, 32 pages
 ## 7. Change log
 
 Newest first. Every update to this page adds an entry: what changed, from what to what, and why. Times are Cairo time.
+
+### Wed 30 Dec 2026, 20:17 (Aly + Claude)
+| What changed | From | To | Why |
+|---|---|---|---|
+| Phase 3 due date | Not known | Fri 8 Jan 2027, 23:59; rehearsal Mon 4 Jan | Dr Moataz's email of 22 Dec, relayed by Badrawy; Aly confirmed |
+| Phase 3 owners (N2–N6, new N11) | All Aly | Badrawy: GRANT/REVOKE, pgcrypto, risk-to-control. Marwan: audit triggers, backup write-up, report. Aly: functions, transactions, running SQL and backup. Eissa: refused actions in the app. Judy: role tests | Badrawy asked for items 3 and 4; Aly chose the split |
+| CN5009 dates (N9) | Risk register Sun 3 Jan, policies Tue 5 Jan | Thu 7 Jan and Fri 8 Jan | Badrawy and Marwan finish their Phase 3 parts first |
+
+### Tue 29 Dec 2026, 17:33 (Aly + Claude)
+| What changed | From | To | Why |
+|---|---|---|---|
+| Plans | Table N1–N10 only | Step-by-step plan per module: `docs/cn5000/PLAN.md` and `docs/cn5009/PLAN.md` | Aly asked for exact steps |
+| CN5009 tracking | In this page | Own log and handover in `docs/cn5009/`; this page keeps the CN5000 log | The modules are marked separately |
+
+### Mon 28 Dec 2026, 14:14 (Aly + Claude)
+| What changed | From | To | Why |
+|---|---|---|---|
+| Header | Phase 2 due Fri 25 Dec | Phase 2 uploaded; next confirmed date is the final, 13/14 Jan | Phase 2 is handed in |
+| Section 3 | Phase 2 items only | New "Now" table (N1–N10) for Phase 3 and the final; Phase 2 items kept as a record | Aly asked what is left |
 
 ### Fri 25 Dec 2026, 20:37 (Aly + Claude)
 | What changed | From | To | Why |

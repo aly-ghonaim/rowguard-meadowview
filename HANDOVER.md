@@ -2,6 +2,8 @@
 
 Written Sat 19 Dec 2026, 18:15; updated Fri 25 Dec 2026, 20:37 (Cairo time). Phase 2 was uploaded to CN5000 Moodle on Fri 25 Dec, 20:35. Read this file first, then `README.md` (the team's live to-do list and change log). If `CLAUDE.md` exists in this folder, read it too: it is the full project brief, but it is gitignored, so a fresh clone won't have it. The essentials from it are copied below.
 
+**Newer than this file (Tue 29 Dec):** step-by-step plans in `docs/cn5000/PLAN.md` (Phase 3 and final) and `docs/cn5009/PLAN.md`. CN5009 has its own handover and log: `docs/cn5009/HANDOVER.md`, `docs/cn5009/LOG.md`. The upload folder `submission/` is now called `row-guard-sub/`.
+
 ---
 
 ## 1. What this project is
@@ -16,7 +18,7 @@ Written Sat 19 Dec 2026, 18:15; updated Fri 25 Dec 2026, 20:37 (Cairo time). Pha
 | What | When |
 |---|---|
 | **Phase 2 (Implementation, 20 marks) on Moodle** | **Fri 25 Dec 2026, 23:59**: upload pack ready in `submission/` |
-| Phase 3 (Security and administration, 20 marks) | TBA |
+| **Phase 3 (Security and administration, 20 marks)** | **Fri 8 Jan 2027, 23:59**; rehearsal Mon 4 Jan (Dr Moataz's email, 22 Dec). Owners and dates: `docs/cn5000/PLAN.md` |
 | Final portfolio + 15-min demo + red-team defence (24 marks) | Wed 13 / Thu 14 Jan 2027, 10:00–16:00, Lab 323 (team's day TBC) |
 
 ## 3. Rules you must follow
@@ -107,7 +109,7 @@ Windows notes: the shell is Git Bash or PowerShell. Python 3.12 has pypdf, pytho
 
 **Phase 2: uploaded** (Fri 25 Dec, 20:35, the 3 files in `submission/`). Next CN5000 work is Phase 3. Live list with owners: `README.md` §3.
 
-**Phase 3 (not started; don't start before Phase 2 is uploaded unless Aly asks):**
+**Phase 3 (not started; due Fri 8 Jan, 23:59; owners and dates in `docs/cn5000/PLAN.md`; only Aly runs SQL on live):**
 - PL/pgSQL functions with exception handling, called via `supabase.rpc()`.
 - Audit-logging triggers.
 - GRANT/REVOKE to match the permission matrix, including revoking Supabase's default table grants and `TRUNCATE` (a known gap Badrawy's section names).
