@@ -38,7 +38,7 @@ Phase 3 owners agreed Wed 30 Dec; the rest are proposed. Only Aly runs SQL on th
 | # | What | Owner (proposed) | Status |
 |---|---|---|---|
 | N1 | Find out our final day (13 or 14 Jan) and what CN5009 wants handed in (questions to Safwa Ibrahim). Phase 3 date: found, Fri 8 Jan | Aly | Open |
-| N2 | Phase 3 database: GRANT/REVOKE and pgcrypto (Badrawy, SQL to Aly Fri 1 / Sun 3 Jan); audit triggers (Marwan, Fri 1 Jan); PL/pgSQL functions, version column, transactional booking (Aly, Sat 2 – Sun 3 Jan) | Badrawy, Marwan, Aly | Not started |
+| N2 | Phase 3 database: GRANT/REVOKE and pgcrypto (Badrawy, SQL to Aly Fri 1 / Sun 3 Jan); audit triggers (Marwan, Fri 1 Jan); PL/pgSQL functions, version column, transactional booking (Aly, Sat 2 – Sun 3 Jan) | Badrawy, Marwan, Aly | Badrawy's 0006 and 0010 merged (tests pass); not yet run on live. Before 0010: app reads notes via `get_diagnoses`, Vault key created |
 | N3 | Phase 3 backup: Aly runs `pg_dump` and the restore (Tue 5 Jan); Marwan writes RPO/RTO and how the backup is protected (Wed 6 Jan) | Aly, Marwan | Not started |
 | N4 | Phase 3 app: Aly calls the new functions with `rpc()`; Eissa shows a refused action per role (Tue 5 Jan, app freeze) | Aly, Eissa | Not started |
 | N5 | Risk-to-control table; updated permission matrix (Tue 5 Jan) | Badrawy | Not started |
@@ -153,6 +153,12 @@ Marwan's full report draft is in (`marwan/CN5000_Phase2_RowGuard.docx`, 32 pages
 ## 7. Change log
 
 Newest first. Every update to this page adds an entry: what changed, from what to what, and why. Times are Cairo time.
+
+### Thu 31 Dec 2026, 15:04 (Aly + Claude)
+| What changed | From | To | Why |
+|---|---|---|---|
+| N2 | Not started | Badrawy's 0006 (GRANT/REVOKE) and 0010 (encrypted notes, masked view) merged into `main`; 108 test checks pass; not run on live | Badrawy finished D1 and D5 early; Aly asked to merge |
+| Individual reports | None in the repo | Badrawy's CN5000 and CN5009 individual reports in `badrawy/` | Merged with his branches |
 
 ### Wed 30 Dec 2026, 20:21 (Aly + Claude)
 | What changed | From | To | Why |
