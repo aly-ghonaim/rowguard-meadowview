@@ -69,83 +69,87 @@ class _DiagnosisScreenState extends State<DiagnosisScreen> {
     final theme = Theme.of(context);
     return Scaffold(
       appBar: AppBar(title: const Text('Diagnosis')),
-      body: Form(
-        key: _form,
-        child: ListView(
-          padding: const EdgeInsets.all(16),
-          children: [
-            AppointmentHeader(widget.appointment),
-            const SizedBox(height: 16),
-            Text('Vital signs', style: theme.textTheme.titleMedium),
-            _Loaded(future: _vitals, builder: (rows) => VitalsList(rows)),
-            const SizedBox(height: 16),
-            Text('Diagnosis so far', style: theme.textTheme.titleMedium),
-            _Loaded(
-              future: _diagnoses,
-              builder: (rows) => rows.isEmpty
-                  ? const Padding(
-                      padding: EdgeInsets.symmetric(vertical: 8),
-                      child: Text('None written yet.'),
-                    )
-                  : Column(
-                      children: [
-                        for (final d in rows)
-                          Card(
-                            child: ListTile(
-                              leading: const Icon(Icons.description_outlined),
-                              title: Text(d['description'] as String),
-                              subtitle: Text(
-                                [
-                                  time12(
-                                    toHospital(
-                                      DateTime.parse(
-                                        d['recorded_at'] as String,
+      body: SafeArea(
+        top: false,
+        child: Form(
+          key: _form,
+          child: ListView(
+            padding: const EdgeInsets.all(16),
+            children: [
+              AppointmentHeader(widget.appointment),
+              const SizedBox(height: 16),
+              Text('Vital signs', style: theme.textTheme.titleMedium),
+              _Loaded(future: _vitals, builder: (rows) => VitalsList(rows)),
+              const SizedBox(height: 16),
+              Text('Diagnosis so far', style: theme.textTheme.titleMedium),
+              _Loaded(
+                future: _diagnoses,
+                builder: (rows) => rows.isEmpty
+                    ? const Padding(
+                        padding: EdgeInsets.symmetric(vertical: 8),
+                        child: Text('None written yet.'),
+                      )
+                    : Column(
+                        children: [
+                          for (final d in rows)
+                            Card(
+                              child: ListTile(
+                                leading: const Icon(Icons.description_outlined),
+                                title: Text(d['description'] as String),
+                                subtitle: Text(
+                                  [
+                                    time12(
+                                      toHospital(
+                                        DateTime.parse(
+                                          d['recorded_at'] as String,
+                                        ),
                                       ),
                                     ),
-                                  ),
-                                  if (d['notes'] != null) d['notes'] as String,
-                                ].join(' · '),
+                                    if (d['notes'] != null)
+                                      d['notes'] as String,
+                                  ].join(' · '),
+                                ),
                               ),
                             ),
-                          ),
-                      ],
-                    ),
-            ),
-            const SizedBox(height: 16),
-            Text('Write diagnosis', style: theme.textTheme.titleMedium),
-            const SizedBox(height: 8),
-            TextFormField(
-              controller: _description,
-              decoration: const InputDecoration(
-                labelText: 'Diagnosis',
-                border: OutlineInputBorder(),
+                        ],
+                      ),
               ),
-              textCapitalization: TextCapitalization.sentences,
-              validator: (v) =>
-                  (v?.trim() ?? '').isEmpty ? 'Enter the diagnosis.' : null,
-            ),
-            const SizedBox(height: 12),
-            TextFormField(
-              controller: _notes,
-              decoration: const InputDecoration(
-                labelText: 'Notes (optional)',
-                border: OutlineInputBorder(),
-              ),
-              textCapitalization: TextCapitalization.sentences,
-              minLines: 3,
-              maxLines: 6,
-            ),
-            if (_error != null) ...[
               const SizedBox(height: 16),
-              Text(_error!, style: TextStyle(color: theme.colorScheme.error)),
+              Text('Write diagnosis', style: theme.textTheme.titleMedium),
+              const SizedBox(height: 8),
+              TextFormField(
+                controller: _description,
+                decoration: const InputDecoration(
+                  labelText: 'Diagnosis',
+                  border: OutlineInputBorder(),
+                ),
+                textCapitalization: TextCapitalization.sentences,
+                validator: (v) =>
+                    (v?.trim() ?? '').isEmpty ? 'Enter the diagnosis.' : null,
+              ),
+              const SizedBox(height: 12),
+              TextFormField(
+                controller: _notes,
+                decoration: const InputDecoration(
+                  labelText: 'Notes (optional)',
+                  border: OutlineInputBorder(),
+                ),
+                textCapitalization: TextCapitalization.sentences,
+                minLines: 3,
+                maxLines: 6,
+              ),
+              if (_error != null) ...[
+                const SizedBox(height: 16),
+                Text(_error!, style: TextStyle(color: theme.colorScheme.error)),
+              ],
+              const SizedBox(height: 24),
+              FilledButton.icon(
+                onPressed: _saving ? null : _save,
+                icon: const Icon(Icons.save),
+                label: const Text('Save diagnosis'),
+              ),
             ],
-            const SizedBox(height: 24),
-            FilledButton.icon(
-              onPressed: _saving ? null : _save,
-              icon: const Icon(Icons.save),
-              label: const Text('Save diagnosis'),
-            ),
-          ],
+          ),
         ),
       ),
     );

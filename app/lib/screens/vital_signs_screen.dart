@@ -118,76 +118,81 @@ class _VitalSignsScreenState extends State<VitalSignsScreen> {
     final theme = Theme.of(context);
     return Scaffold(
       appBar: AppBar(title: const Text('Record vital signs')),
-      body: Form(
-        key: _form,
-        child: ListView(
-          padding: const EdgeInsets.all(16),
-          children: [
-            AppointmentHeader(widget.appointment),
-            const SizedBox(height: 16),
-            Text('Already recorded', style: theme.textTheme.titleMedium),
-            FutureBuilder<List<Map<String, dynamic>>>(
-              future: _saved,
-              builder: (context, snap) {
-                if (snap.connectionState != ConnectionState.done) {
-                  return const LinearProgressIndicator();
-                }
-                if (snap.hasError) return const Text('Could not load.');
-                return VitalsList(snap.data ?? const []);
-              },
-            ),
-            const SizedBox(height: 16),
-            Text('New readings', style: theme.textTheme.titleMedium),
-            const Text('Leave blank anything you did not measure.'),
-            const SizedBox(height: 12),
-            Row(
-              children: [
-                Expanded(child: _field(_systolic, 'Systolic', 'mmHg', 40, 300)),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: _field(_diastolic, 'Diastolic', 'mmHg', 20, 200),
-                ),
-              ],
-            ),
-            const SizedBox(height: 12),
-            _field(_heartRate, 'Heart rate', 'bpm', 20, 300),
-            const SizedBox(height: 12),
-            Row(
-              children: [
-                Expanded(
-                  child: _field(
-                    _temperature,
-                    'Temperature',
-                    '°C',
-                    25,
-                    45,
-                    whole: false,
-                  ),
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: _field(
-                    _weight,
-                    'Weight',
-                    'kg',
-                    0.3,
-                    500,
-                    whole: false,
-                  ),
-                ),
-              ],
-            ),
-            if (_error != null) ...[
+      body: SafeArea(
+        top: false,
+        child: Form(
+          key: _form,
+          child: ListView(
+            padding: const EdgeInsets.all(16),
+            children: [
+              AppointmentHeader(widget.appointment),
               const SizedBox(height: 16),
-              Text(_error!, style: TextStyle(color: theme.colorScheme.error)),
+              Text('Already recorded', style: theme.textTheme.titleMedium),
+              FutureBuilder<List<Map<String, dynamic>>>(
+                future: _saved,
+                builder: (context, snap) {
+                  if (snap.connectionState != ConnectionState.done) {
+                    return const LinearProgressIndicator();
+                  }
+                  if (snap.hasError) return const Text('Could not load.');
+                  return VitalsList(snap.data ?? const []);
+                },
+              ),
+              const SizedBox(height: 16),
+              Text('New readings', style: theme.textTheme.titleMedium),
+              const Text('Leave blank anything you did not measure.'),
+              const SizedBox(height: 12),
+              Row(
+                children: [
+                  Expanded(
+                    child: _field(_systolic, 'Systolic', 'mmHg', 40, 300),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: _field(_diastolic, 'Diastolic', 'mmHg', 20, 200),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 12),
+              _field(_heartRate, 'Heart rate', 'bpm', 20, 300),
+              const SizedBox(height: 12),
+              Row(
+                children: [
+                  Expanded(
+                    child: _field(
+                      _temperature,
+                      'Temperature',
+                      '°C',
+                      25,
+                      45,
+                      whole: false,
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: _field(
+                      _weight,
+                      'Weight',
+                      'kg',
+                      0.3,
+                      500,
+                      whole: false,
+                    ),
+                  ),
+                ],
+              ),
+              if (_error != null) ...[
+                const SizedBox(height: 16),
+                Text(_error!, style: TextStyle(color: theme.colorScheme.error)),
+              ],
+              const SizedBox(height: 24),
+              FilledButton.icon(
+                onPressed: _saving ? null : _save,
+                icon: const Icon(Icons.save),
+                label: const Text('Save readings'),
+              ),
             ],
-            const SizedBox(height: 24),
-            FilledButton.icon(
-              onPressed: _saving ? null : _save,
-              icon: const Icon(Icons.save),
-              label: const Text('Save readings'),
-            ),
-          ],
+          ),
         ),
       ),
     );

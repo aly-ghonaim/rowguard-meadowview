@@ -79,67 +79,70 @@ class _AddPatientScreenState extends State<AddPatientScreen> {
     final theme = Theme.of(context);
     return Scaffold(
       appBar: AppBar(title: const Text('New patient')),
-      body: Form(
-        key: _form,
-        child: ListView(
-          padding: const EdgeInsets.all(24),
-          children: [
-            TextFormField(
-              controller: _nhs,
-              decoration: const InputDecoration(
-                labelText: 'NHS number (10 digits)',
-                border: OutlineInputBorder(),
+      body: SafeArea(
+        top: false,
+        child: Form(
+          key: _form,
+          child: ListView(
+            padding: const EdgeInsets.all(24),
+            children: [
+              TextFormField(
+                controller: _nhs,
+                decoration: const InputDecoration(
+                  labelText: 'NHS number (10 digits)',
+                  border: OutlineInputBorder(),
+                ),
+                keyboardType: TextInputType.number,
+                maxLength: 10,
+                validator: validateNhsNumber,
               ),
-              keyboardType: TextInputType.number,
-              maxLength: 10,
-              validator: validateNhsNumber,
-            ),
-            const SizedBox(height: 8),
-            TextFormField(
-              controller: _name,
-              decoration: const InputDecoration(
-                labelText: 'Full name',
-                border: OutlineInputBorder(),
+              const SizedBox(height: 8),
+              TextFormField(
+                controller: _name,
+                decoration: const InputDecoration(
+                  labelText: 'Full name',
+                  border: OutlineInputBorder(),
+                ),
+                textCapitalization: TextCapitalization.words,
+                validator: validateFullName,
               ),
-              textCapitalization: TextCapitalization.words,
-              validator: validateFullName,
-            ),
-            const SizedBox(height: 16),
-            OutlinedButton.icon(
-              onPressed: _pickDob,
-              icon: const Icon(Icons.cake_outlined),
-              label: Text(
-                _dob == null
-                    ? 'Date of birth'
-                    : 'Born ${_dob!.day}/${_dob!.month}/${_dob!.year}',
-              ),
-            ),
-            const SizedBox(height: 16),
-            TextFormField(
-              controller: _phone,
-              decoration: const InputDecoration(
-                labelText: 'Phone (optional)',
-                border: OutlineInputBorder(),
-              ),
-              keyboardType: TextInputType.phone,
-              validator: validatePhone,
-            ),
-            if (_error != null) ...[
               const SizedBox(height: 16),
-              Text(_error!, style: TextStyle(color: theme.colorScheme.error)),
+              OutlinedButton.icon(
+                onPressed: _pickDob,
+                icon: const Icon(Icons.cake_outlined),
+                label: Text(
+                  _dob == null
+                      ? 'Date of birth'
+                      : 'Born ${_dob!.day}/${_dob!.month}/${_dob!.year}',
+                ),
+              ),
+              const SizedBox(height: 16),
+              TextFormField(
+                controller: _phone,
+                decoration: const InputDecoration(
+                  labelText: 'Phone (optional)',
+                  border: OutlineInputBorder(),
+                ),
+                keyboardType: TextInputType.phone,
+                validator: validatePhone,
+              ),
+              if (_error != null) ...[
+                const SizedBox(height: 16),
+                Text(_error!, style: TextStyle(color: theme.colorScheme.error)),
+              ],
+              const SizedBox(height: 24),
+              FilledButton(
+                onPressed: _saving ? null : _save,
+                child: _saving
+                    ? const SizedBox(
+                        height: 20,
+                        width: 20,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      )
+                    : const Text('Save patient'),
+              ),
             ],
-            const SizedBox(height: 24),
-            FilledButton(
-              onPressed: _saving ? null : _save,
-              child: _saving
-                  ? const SizedBox(
-                      height: 20,
-                      width: 20,
-                      child: CircularProgressIndicator(strokeWidth: 2),
-                    )
-                  : const Text('Save patient'),
-            ),
-          ],
+          ),
         ),
       ),
     );
