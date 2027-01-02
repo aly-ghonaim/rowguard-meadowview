@@ -51,7 +51,7 @@ const as = async (who, sql) => {
   const id = who === 'anon' ? '' : (await rows(`select id from auth.users where email ilike '${who}@%'`))[0].id;
   await db.exec(`set role ${who === 'anon' ? 'anon' : 'authenticated'}; select set_config('request.jwt.claim.sub', '${id}', false);`);
   try { return { rows: (await db.query(sql)).rows }; }
-  catch (e) { return { error: e.message }; }
+  catch (e) { return { error: e.message, code: e.code }; }
   finally { await db.exec(`reset role; select set_config('request.jwt.claim.sub', '', false);`); }
 };
 // 'denied' = the role has no SELECT privilege (0006).
@@ -122,6 +122,34 @@ r = await as('reception1', `select count(*)::int n from public.available_slots($
 ok(r.rows?.[0]?.n === 12, 'a cancelled slot is free again');
 ok(await changed('doctor1', `update appointment set status='no_show' where starts_at=${at('18:00')}`) === 0, 'doctor changes status: 0 rows (refused silently)');
 ok(/permission denied/.test(await changed('reception1', `delete from appointment where starts_at=${at('18:00')}`)), 'nobody can delete a booking: permission denied');
+
+// ---- safe status change (0008). A and B both open the booking at version v.
+r = await as('reception1', book('19:30'));
+ok(!r.error, 'reception books 19:30');
+const appt = (await rows(`select appointment_id id, version v from appointment where starts_at=${at('19:30')}`))[0];
+const setStatus = (who, status, v) => as(who, `select public.set_appointment_status(
+  p_appointment_id => '${appt.id}', p_status => '${status}', p_version => ${v}) v`);
+const now = async () => (await rows(`select status, version v from appointment where appointment_id='${appt.id}'`))[0];
+ok(appt.v === 1, 'a new booking starts at version 1');
+r = await setStatus('reception1', 'attended', appt.v);
+ok(r.rows?.[0]?.v === 2, `A saves first: version 1 becomes 2 (${r.error ?? 'ok'})`);
+r = await setStatus('reception1', 'cancelled', appt.v);
+ok(r.code === 'PT409' && (await now()).status === 'attended', `B saves with the old version: refused, A's change is kept (${r.code}: ${r.error})`);
+r = await setStatus('reception1', 'cancelled', 2);
+ok(r.rows?.[0]?.v === 3, 'B reloads and saves again: accepted');
+for (const who of ['doctor1', 'nurse1', 'manager1', 'admin1', 'nurse2', 'stranger']) {
+  r = await setStatus(who, 'booked', 3);
+  ok(r.code === '42501' && (await now()).v === 3, `${who} cannot change a status (${r.code})`);
+}
+r = await setStatus('anon', 'booked', 3); ok(/permission denied for function/.test(r.error), 'anon cannot call set_appointment_status');
+r = await setStatus('reception1', 'lost', 3); ok(r.code === '23514' && (await now()).v === 3, `a made-up status is refused (${r.error})`);
+r = await as('reception1', book('19:30')); ok(!r.error, 'the cancelled 19:30 slot is booked by someone else');
+r = await setStatus('reception1', 'booked', 3);
+ok(r.code === '23505' && /already has a booking/.test(r.error) && (await now()).status === 'cancelled', `the cancelled booking cannot take the slot back (${r.error})`);
+r = await as('reception1', `update appointment set status='cancelled', version=99 where appointment_id='${appt.id}'`);
+ok((await now()).v === 4, 'the app cannot choose the version: 99 is ignored, it becomes 4');
+r = await as('reception1', book('20:30').replace('starts_at) values', 'starts_at, version) values').replace(/\)$/, ', 99)'));
+ok(!r.error && (await rows(`select version v from appointment where starts_at=${at('20:30')}`))[0]?.v === 1, `nor on a new booking (${r.error ?? 'ok'})`);
 
 // ---- schedule (clinic_session)
 const sess = (wd, from, to) => `insert into clinic_session (clinic_id, doctor_id, weekday, starts, ends) values (${DERM}, ${D1}, ${wd}, '${from}', '${to}')`;

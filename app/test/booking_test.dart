@@ -39,6 +39,12 @@ void main() {
         'You are not allowed to do this.',
       );
     });
+    test('a booking changed by someone else asks for a second look', () {
+      expect(
+        dbErrorMessage(err('PT409'), duplicate: 'x'),
+        contains('Someone else changed this booking'),
+      );
+    });
     test('unknown code never shows the raw message', () {
       expect(
         dbErrorMessage(err('XX000'), duplicate: 'x'),
@@ -53,6 +59,7 @@ void main() {
         'appointment_id': 'a1',
         'starts_at': '2030-01-07T10:00:00+00:00',
         'status': 'booked',
+        'version': 3,
         'patient': {'full_name': 'Test Patient 01'},
         'clinic': {'name': 'Cardiology Clinic'},
         'doctor': {'full_name': 'Test Doctor 01'},
@@ -60,12 +67,14 @@ void main() {
       expect(a.patientName, 'Test Patient 01');
       expect(a.clinicName, 'Cardiology Clinic');
       expect(a.doctorName, 'Test Doctor 01');
+      expect(a.version, 3);
     });
     test('a hidden joined row (refused by RLS) does not crash', () {
       final a = Appointment.fromRow({
         'appointment_id': 'a1',
         'starts_at': '2030-01-07T10:00:00+00:00',
         'status': 'booked',
+        'version': 3,
         'patient': null,
         'clinic': null,
         'doctor': null,
@@ -98,6 +107,7 @@ void main() {
         'appointment_id': 'a1',
         'starts_at': '2030-07-08T15:00:00+00:00',
         'status': 'booked',
+        'version': 3,
       });
       expect(time12(a.startsAt), '4:00 PM');
     });

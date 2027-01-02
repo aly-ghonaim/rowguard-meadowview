@@ -76,17 +76,11 @@ class _TodayAppointmentsScreenState extends State<TodayAppointmentsScreen> {
 
     final messenger = ScaffoldMessenger.of(context);
     try {
-      final saved = await updateAppointmentStatus(a.id, status);
+      await updateAppointmentStatus(a, status);
       messenger.showSnackBar(
-        SnackBar(
-          content: Text(
-            saved
-                ? 'Marked as ${_label(status)}.'
-                : 'Not saved: you are not allowed to change this booking.',
-          ),
-        ),
+        SnackBar(content: Text('Marked as ${_label(status)}.')),
       );
-      if (saved) await _reload();
+      await _reload();
     } on PostgrestException catch (e) {
       messenger.showSnackBar(
         SnackBar(
@@ -98,6 +92,8 @@ class _TodayAppointmentsScreenState extends State<TodayAppointmentsScreen> {
           ),
         ),
       );
+      // Show what the other person saved, with its new version.
+      if (e.code == 'PT409' && mounted) await _reload();
     } on Exception {
       messenger.showSnackBar(
         const SnackBar(content: Text('No connection. Please try again.')),

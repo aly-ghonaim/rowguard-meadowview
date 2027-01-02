@@ -38,15 +38,15 @@ Phase 3 owners agreed Wed 30 Dec; the rest are proposed. Only Aly runs SQL on th
 | # | What | Owner (proposed) | Status |
 |---|---|---|---|
 | N1 | Find out our final day (13 or 14 Jan) and what CN5009 wants handed in (questions to Safwa Ibrahim). Phase 3 date: found, Fri 8 Jan | Aly | Open |
-| N2 | Phase 3 database: GRANT/REVOKE and pgcrypto (Badrawy, SQL to Aly Fri 1 / Sun 3 Jan); audit triggers (Marwan, Fri 1 Jan); PL/pgSQL functions, version column, transactional booking (Aly, Sat 2 – Sun 3 Jan) | Badrawy, Marwan, Aly | Badrawy's 0006 and 0010 merged (tests pass); not yet run on live. Before 0010: app reads notes via `get_diagnoses`, Vault key created |
+| N2 | Phase 3 database: GRANT/REVOKE and pgcrypto (Badrawy, SQL to Aly Fri 1 / Sun 3 Jan); audit triggers (Marwan, Fri 1 Jan); PL/pgSQL functions, version column, transactional booking (Aly, Sat 2 – Sun 3 Jan) | Badrawy, Marwan, Aly | Badrawy's 0006, 0010 and 0011 merged, Aly's 0008 (version column, safe status change) written on his laptop; all tests pass, none run on live. 0007 and 0009 not started. Before 0010: app reads notes via `get_diagnoses`, Vault key created |
 | N3 | Phase 3 backup: Aly runs `pg_dump` and the restore (Tue 5 Jan); Marwan writes RPO/RTO and how the backup is protected (Wed 6 Jan) | Aly, Marwan | Not started |
-| N4 | Phase 3 app: Aly calls the new functions with `rpc()`; Eissa shows a refused action per role (Tue 5 Jan, app freeze) | Aly, Eissa | Not started |
-| N5 | Risk-to-control table; updated permission matrix (Tue 5 Jan) | Badrawy | Not started |
+| N4 | Phase 3 app: Aly calls the new functions with `rpc()`; Eissa shows a refused action per role (Tue 5 Jan, app freeze) | Aly, Eissa | Aly: the doctor's diagnosis screen now reads notes through `get_diagnoses` (on `main`; works only once 0010 is on live), and the status change calls `set_appointment_status` (needs 0008 on live first). Rest not started |
+| N5 | Risk-to-control table; updated permission matrix (Tue 5 Jan) | Badrawy | Written in his Word file, not in the repo yet; rows 7, 13, 14 wait for the audit log and the restore test |
 | N6 | Test every role again after Phase 3 (Thu 7 Jan) | Judy | Waiting for N2, N4 |
 | N11 | Phase 3 report: Marwan assembles each owner's section (Thu 7 Jan, 22:00); Aly checks and uploads (Fri 8 Jan, by 20:00) | Marwan, Aly | Not started |
 | N7 | Final portfolio (3,000–4,000 words), privacy and GDPR section, earlier sections revised from feedback | Marwan, everyone for their own section | Not started |
 | N8 | One-page individual reflection | Everyone | Not started |
-| N9 | CN5009 side (40 marks, own plan): problem statement, risk register with business impact, written policies and procedures, usability and accessibility tests, user guide, executive summary. Risk register moved to Thu 7 Jan and policies/procedures to Fri 8 Jan, after Phase 3 | Judy, Badrawy, Eissa, Marwan | Not started |
+| N9 | CN5009 side (40 marks, own plan): problem statement, risk register with business impact, written policies and procedures, usability and accessibility tests, user guide, executive summary. Risk register moved to Thu 7 Jan and policies/procedures to Fri 8 Jan, after Phase 3 | Judy, Badrawy, Eissa, Marwan | Badrawy's risk register and 5 policies are written (his report says so; files not in the repo). The rest: not started |
 | N10 | Before the demo: a strong separate password per test login; try SR9 on the emulator; viva prep and a 15-minute rehearsal | Aly, everyone | Open |
 
 ### Phase 2 record (uploaded Fri 25 Dec)
@@ -153,6 +153,36 @@ Marwan's full report draft is in (`marwan/CN5000_Phase2_RowGuard.docx`, 32 pages
 ## 7. Change log
 
 Newest first. Every update to this page adds an entry: what changed, from what to what, and why. Times are Cairo time.
+
+### Sat 2 Jan 2027, 17:20 (Aly + Claude)
+| What changed | From | To | Why |
+|---|---|---|---|
+| D3, `0008` (ticket 006) | Not started | Written and tested with the app change: 138 database checks, 41 app tests, 200 two-session races. Not committed, not on live | Due today; stops two receptionists overwriting each other |
+
+### Sat 2 Jan 2027, 17:09 (Aly + Claude)
+| What changed | From | To | Why |
+|---|---|---|---|
+| N9, Badrawy's part | Not started | Risk register and 5 policies written, not in the repo yet | His CN5009 individual report, Appendix B; he asked what he has left |
+
+### Sat 2 Jan 2027, 16:54 (Aly + Claude)
+| What changed | From | To | Why |
+|---|---|---|---|
+| Rehearsal slides | `RowGuard_Rehearsal.pptx`, 11 slides | `RowGuard_Rehearsal_v2.pptx`: 14 slides to present and 7 backup slides, with real test output, ER diagram, privileges and limits | Aly: the first version was weak and lacked information |
+| Team guide | Written for the first slides | Same guide, updated to the new slides, speakers and times (14:30) | It must match the slides |
+
+### Sat 2 Jan 2027, 9:38 (Aly + Claude)
+| What changed | From | To | Why |
+|---|---|---|---|
+| PR #1 (Eissa) | Open | Merged: status list scrolls when rotated, form buttons clear the navigation bar | Found in his screen-size check; 40 app tests pass |
+| `badrawy/function-privileges` | Not merged | Merged: 0011 (new functions start closed), ticket 005, his two reports | 121 database checks pass; **0006, 0011 and 0010 not yet run on live** |
+| Diagnosis screen | Change only on Aly's laptop | On `main` (`get_diagnoses`) | Needs 0010 on live: install the new APK only together with it |
+| Rehearsal Mon 4 Jan | No slides | `docs/phase3/`: slides, team guide (read Parts 1 to 4) and `demo_refusals.sql` | Aly asked; speakers and times are proposed |
+
+### Thu 31 Dec 2026, 15:09 (Aly + Claude)
+| What changed | From | To | Why |
+|---|---|---|---|
+| N4 | Not started | `fetchDiagnoses` calls `get_diagnoses` instead of reading the table; analyzer clean, 40 app tests pass | 0010 empties the plain `notes` column, so the old read would show doctors no notes |
+| N5 | Not started | Written in Badrawy's Word file (ticket 004); 3 rows wait for D2 and D7 | Ticket 004 merged with his branch |
 
 ### Thu 31 Dec 2026, 15:04 (Aly + Claude)
 | What changed | From | To | Why |
