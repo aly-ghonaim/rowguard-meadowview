@@ -37,12 +37,16 @@ Future<void> saveVitals({
   'weight_kg': weight,
 });
 
-/// FR6 (doctor): diagnoses for one of the doctor's own appointments.
-Future<List<Map<String, dynamic>>> fetchDiagnoses(String appointmentId) => _db
-    .from('diagnosis')
-    .select('recorded_at, description, notes')
-    .eq('appointment_id', appointmentId)
-    .order('recorded_at', ascending: true);
+/// FR6 (doctor): diagnoses for one of the doctor's own appointments, oldest
+/// first. Since 0010 the notes are encrypted in the table; only get_diagnoses
+/// decrypts them, after checking the caller is this appointment's doctor.
+Future<List<Map<String, dynamic>>> fetchDiagnoses(String appointmentId) async =>
+    List<Map<String, dynamic>>.from(
+      await _db.rpc(
+        'get_diagnoses',
+        params: {'p_appointment_id': appointmentId},
+      ),
+    );
 
 /// FR6 (doctor): write a diagnosis. Throws 42501 if it is not their patient.
 Future<void> saveDiagnosis({
