@@ -6,6 +6,7 @@ import 'package:rowguard/clinic_colors.dart';
 import 'package:rowguard/hospital_time.dart';
 import 'package:rowguard/screens/book_appointment_screen.dart';
 import 'package:rowguard/screens/today_appointments_screen.dart';
+import 'package:rowguard/security_check.dart';
 import 'package:rowguard/staff.dart';
 
 /// Home dashboard: who you are, today's numbers for YOUR role, and your
@@ -151,6 +152,8 @@ class _HomeScreenState extends State<HomeScreen> {
                         onTap: () => _open(builder),
                       ),
                     ),
+                  const SizedBox(height: 16),
+                  SecurityCheckButton(staff.role),
                 ],
               );
             },
