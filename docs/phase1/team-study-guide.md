@@ -28,11 +28,11 @@ How to use this guide:
 
 | Person | Student ID | Role | Wrote |
 |---|---|---|---|
-| Aly Ghoneim | 24101121 | Team lead, database lead | §3 ER model, sensitivity table, exposure note; Supabase setup; audit; upload |
-| Abdallah Elbadrawy | 24102576 | Security lead | §1 risk register; §2 requirements and role table |
-| Abdullah Eissa | 24102607 | Flutter app lead | §2 use-case diagram, class diagram, wireframes |
-| Marwan Rasim Ali | 24101911 | Documentation lead, SQL | §4 DDL and relational algebra; cover page; AI appendix; PDF assembly |
-| Judy Sadek | 24101433 | Reviewer | Final proofread |
+| Aly Ghoneim | – | Team lead, database lead | §3 ER model, sensitivity table, exposure note; Supabase setup; audit; upload |
+| Abdallah Elbadrawy | – | Security lead | §1 risk register; §2 requirements and role table |
+| Abdullah Eissa | – | Flutter app lead | §2 use-case diagram, class diagram, wireframes |
+| Marwan Rasim Ali | – | Documentation lead, SQL | §4 DDL and relational algebra; cover page; AI appendix; PDF assembly |
+| Judy Sadek | – | Reviewer | Final proofread |
 
 If asked **"Which sections did you write?"**, answer with your row above, then explain one decision in it. Don't say "I did a bit of everything".
 
