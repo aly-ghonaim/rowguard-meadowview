@@ -6,6 +6,7 @@ import 'package:rowguard/clinic_colors.dart';
 import 'package:rowguard/hospital_time.dart';
 import 'package:rowguard/screens/book_appointment_screen.dart';
 import 'package:rowguard/screens/today_appointments_screen.dart';
+import 'package:rowguard/security_check.dart';
 import 'package:rowguard/staff.dart';
 
 /// Home dashboard: who you are, today's numbers for YOUR role, and your
@@ -106,52 +107,57 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
         ],
       ),
-      body: RefreshIndicator(
-        onRefresh: _refresh,
-        child: FutureBuilder<StaffMember?>(
-          future: _staff,
-          builder: (context, snapshot) {
-            if (snapshot.connectionState != ConnectionState.done) {
-              return const Center(child: CircularProgressIndicator());
-            }
-            if (snapshot.hasError) {
-              return const _Message(
-                'Could not load your details. Pull down to try again.',
-              );
-            }
-            final staff = snapshot.data;
-            if (staff == null) {
-              // No active staff row: unknown or deactivated login (SR7).
-              return const _Message(
-                'Your login has no access. Ask your admin.',
-              );
-            }
-            return ListView(
-              padding: const EdgeInsets.all(16),
-              children: [
-                _Header(staff),
-                const SizedBox(height: 16),
-                _Dashboard(staff.role, key: ValueKey(_refreshes)),
-                if (_screensFor(staff.role).isNotEmpty) ...[
+      body: SafeArea(
+        top: false,
+        child: RefreshIndicator(
+          onRefresh: _refresh,
+          child: FutureBuilder<StaffMember?>(
+            future: _staff,
+            builder: (context, snapshot) {
+              if (snapshot.connectionState != ConnectionState.done) {
+                return const Center(child: CircularProgressIndicator());
+              }
+              if (snapshot.hasError) {
+                return const _Message(
+                  'Could not load your details. Pull down to try again.',
+                );
+              }
+              final staff = snapshot.data;
+              if (staff == null) {
+                // No active staff row: unknown or deactivated login (SR7).
+                return const _Message(
+                  'Your login has no access. Ask your admin.',
+                );
+              }
+              return ListView(
+                padding: const EdgeInsets.all(16),
+                children: [
+                  _Header(staff),
                   const SizedBox(height: 16),
-                  Text(
-                    'Your screens',
-                    style: Theme.of(context).textTheme.titleMedium,
-                  ),
-                  const SizedBox(height: 8),
-                ],
-                for (final (name, icon, builder) in _screensFor(staff.role))
-                  Card(
-                    child: ListTile(
-                      leading: Icon(icon),
-                      title: Text(name),
-                      trailing: const Icon(Icons.chevron_right),
-                      onTap: () => _open(builder),
+                  _Dashboard(staff.role, key: ValueKey(_refreshes)),
+                  if (_screensFor(staff.role).isNotEmpty) ...[
+                    const SizedBox(height: 16),
+                    Text(
+                      'Your screens',
+                      style: Theme.of(context).textTheme.titleMedium,
                     ),
-                  ),
-              ],
-            );
-          },
+                    const SizedBox(height: 8),
+                  ],
+                  for (final (name, icon, builder) in _screensFor(staff.role))
+                    Card(
+                      child: ListTile(
+                        leading: Icon(icon),
+                        title: Text(name),
+                        trailing: const Icon(Icons.chevron_right),
+                        onTap: () => _open(builder),
+                      ),
+                    ),
+                  const SizedBox(height: 16),
+                  SecurityCheckButton(staff.role),
+                ],
+              );
+            },
+          ),
         ),
       ),
     );
