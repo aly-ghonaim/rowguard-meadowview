@@ -118,7 +118,7 @@ await db.exec('drop table public.new_table');
 
 const fns = (await rows(`select p.proname from pg_proc p join pg_namespace n on n.oid = p.pronamespace
   where n.nspname in ('public', 'private') and has_function_privilege('anon', p.oid, 'EXECUTE') order by 1`)).map((x) => x.proname);
-ok(fns.join() === 'slot_minutes', `anon can only run this function: ${fns.join(', ')} (returns 30)`);
+ok(fns.length === 0, `anon cannot run any of our functions${fns.length ? ` (can run: ${fns.join(', ')})` : ''}`);
 
 console.log('\n0010: encrypted notes');
 
