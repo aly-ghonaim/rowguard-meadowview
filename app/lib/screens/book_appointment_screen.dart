@@ -137,39 +137,45 @@ class _BookAppointmentScreenState extends State<BookAppointmentScreen> {
     final theme = Theme.of(context);
     return Scaffold(
       appBar: AppBar(title: const Text('Book appointment')),
-      body: ListView(
-        padding: const EdgeInsets.all(20),
-        children: [
-          const _Step(1, 'Patient'),
-          ..._patientStep(),
-          const _Step(2, 'Clinic'),
-          _clinicStep(),
-          if (_clinic != null) ...[const _Step(3, 'Doctor'), _doctorStep()],
-          if (_doctor != null) ...[const _Step(4, 'Day'), _dayStep()],
-          if (_day != null) ...[const _Step(5, 'Time (UK time)'), _timeStep()],
-          if (_error != null) ...[
-            const SizedBox(height: 16),
-            Text(_error!, style: TextStyle(color: theme.colorScheme.error)),
-          ],
-          const SizedBox(height: 24),
-          FilledButton.icon(
-            onPressed: _saving || _slot == null || _patient == null
-                ? null
-                : _book,
-            icon: _saving
-                ? const SizedBox(
-                    height: 18,
-                    width: 18,
-                    child: CircularProgressIndicator(strokeWidth: 2),
-                  )
-                : const Icon(Icons.event_available),
-            label: Text(
-              _slot == null
-                  ? 'Book appointment'
-                  : 'Book ${dayLabel(_slot!)}, ${time12(_slot!)}',
+      body: SafeArea(
+        top: false,
+        child: ListView(
+          padding: const EdgeInsets.all(20),
+          children: [
+            const _Step(1, 'Patient'),
+            ..._patientStep(),
+            const _Step(2, 'Clinic'),
+            _clinicStep(),
+            if (_clinic != null) ...[const _Step(3, 'Doctor'), _doctorStep()],
+            if (_doctor != null) ...[const _Step(4, 'Day'), _dayStep()],
+            if (_day != null) ...[
+              const _Step(5, 'Time (UK time)'),
+              _timeStep(),
+            ],
+            if (_error != null) ...[
+              const SizedBox(height: 16),
+              Text(_error!, style: TextStyle(color: theme.colorScheme.error)),
+            ],
+            const SizedBox(height: 24),
+            FilledButton.icon(
+              onPressed: _saving || _slot == null || _patient == null
+                  ? null
+                  : _book,
+              icon: _saving
+                  ? const SizedBox(
+                      height: 18,
+                      width: 18,
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    )
+                  : const Icon(Icons.event_available),
+              label: Text(
+                _slot == null
+                    ? 'Book appointment'
+                    : 'Book ${dayLabel(_slot!)}, ${time12(_slot!)}',
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

@@ -45,27 +45,30 @@ class _TodayAppointmentsScreenState extends State<TodayAppointmentsScreen> {
   Future<void> _changeStatus(Appointment a) async {
     final status = await showModalBottomSheet<String>(
       context: context,
+      isScrollControlled: true,
       builder: (context) => SafeArea(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            ListTile(title: Text('${a.patientName} · ${time12(a.startsAt)}')),
-            for (final s in const [
-              'booked',
-              'attended',
-              'cancelled',
-              'no_show',
-            ])
-              ListTile(
-                leading: Icon(
-                  s == a.status
-                      ? Icons.radio_button_checked
-                      : Icons.radio_button_off,
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              ListTile(title: Text('${a.patientName} · ${time12(a.startsAt)}')),
+              for (final s in const [
+                'booked',
+                'attended',
+                'cancelled',
+                'no_show',
+              ])
+                ListTile(
+                  leading: Icon(
+                    s == a.status
+                        ? Icons.radio_button_checked
+                        : Icons.radio_button_off,
+                  ),
+                  title: Text(_label(s)),
+                  onTap: () => Navigator.pop(context, s),
                 ),
-                title: Text(_label(s)),
-                onTap: () => Navigator.pop(context, s),
-              ),
-          ],
+            ],
+          ),
         ),
       ),
     );
